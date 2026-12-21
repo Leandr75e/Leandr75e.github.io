@@ -430,3 +430,24 @@ footer { background: var(--bg-color); }
 @media (max-width: 768px) { .surface-wrap { height: 340px; } }
 
 .surf-hint-line { margin-top: .7rem; font-size: .68rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--text-muted); }
+
+/* Projets : deux colonnes, grandes lignes sur la carte */
+.project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-card.wide { grid-column: 1 / -1; }
+.pc-points { list-style: none; margin: 1.1rem 0 0; padding: 1.1rem 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: .5rem; font-size: .84rem; line-height: 1.55; color: var(--text-muted); }
+.pc-points li { position: relative; padding-left: 1.2rem; }
+.pc-points li::before { content: '—'; position: absolute; left: 0; color: var(--accent-color); }
+.flow { list-style: none; margin: 0 0 1.4rem; padding: 0; counter-reset: flow; }
+.modal-body .flow li { position: relative; padding: 0 0 1.3rem 3rem; counter-increment: flow; }
+.modal-body .flow li::before { content: counter(flow); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border: 1px solid var(--accent-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--accent-text); }
+.modal-body .flow li::after { content: ''; position: absolute; left: .95rem; top: 2.1rem; bottom: .2rem; width: 1px; background: var(--line); }
+.modal-body .flow li:last-child::after { display: none; }
+.flow h4 { font-size: .74rem; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: .3rem; }
+.flow p { margin: 0; }
+@media (max-width: 900px) { .project-grid { grid-template-columns: minmax(0, 1fr); } }
+.pc-points { margin-bottom: 1.4rem; }
+.project-grid { grid-auto-flow: row dense; }
+@media (max-width: 600px) {
+  .modal-tabs.seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .modal-tabs.seg button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

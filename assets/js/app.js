@@ -92,6 +92,16 @@
     $('foot-mid').textContent = tr(UI.footer.updated);
     $('foot-top').textContent = tr(UI.footer.top);
     $('modal-close-btn').setAttribute('aria-label', tr(UI.projets.close));
+    const A = UI.aria;
+    $('nav').setAttribute('aria-label', tr(A.nav));
+    document.querySelector('nav .logo').setAttribute('aria-label', tr(A.top));
+    $('theme-btn').setAttribute('aria-label', tr(A.theme));
+    $('theme-btn').title = tr(A.themeTitle);
+    $('chart-payoff').setAttribute('aria-label', tr(A.payoff));
+    $('chart-fan').setAttribute('aria-label', tr(A.fan));
+    $('chart-mc').setAttribute('aria-label', tr(A.conv));
+    $('mc-n').setAttribute('aria-label', tr(A.mcn));
+    $$('.grid-label').forEach((el, i) => { el.textContent = tr(UI.grid[i]); });
   }
 
   function renderHeroTitle() {
@@ -105,7 +115,9 @@
   const LOGOS = {
     dauphine: { src: 'assets/img/logos/dauphine.svg', alt: 'Université Paris Dauphine - PSL', cls: 'wide' },
     tuc: { src: 'assets/img/logos/tuc.png', alt: 'Technical University of Crete', cls: 'tall' },
-    limoges: { src: 'assets/img/logos/limoges.png', alt: 'Université de Limoges', cls: 'wide' }
+    limoges: { src: 'assets/img/logos/limoges.png', alt: 'Université de Limoges', cls: 'wide' },
+    cacib: { src: 'assets/img/logos/cacib.svg', alt: 'Crédit Agricole CIB', cls: 'tall' },
+    mvp: { src: 'assets/img/logos/mvp.png', alt: 'MV Partenaires', cls: 'tall' }
   };
   function logoChip(k) {
     const l = LOGOS[k]; if (!l) return '';
@@ -129,9 +141,9 @@
         <div class="timeline-date">${esc(tr(it.date))}${it.logo ? logoChip(it.logo) : ''}</div>
         <div class="timeline-content">
           <h3>${esc(tr(it.title))}</h3>
-          <div class="timeline-company">${esc(it.org)}</div>
+          <div class="timeline-company">${esc(tr(it.org))}</div>
           <ul class="timeline-desc">${tr(it.bullets).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-          <div class="tags-wrapper">${it.tags.map((t) => `<div class="tag-item">${esc(t)}</div>`).join('')}</div>
+          <div class="tags-wrapper">${it.tags.map((t) => `<div class="tag-item">${esc(tr(t))}</div>`).join('')}</div>
         </div>
       </div>`).join('');
     $$('#parcours-tabs button').forEach((b) => b.addEventListener('click', () => { state.parcours = b.dataset.p; renderParcours(); observeReveal(); }));
@@ -145,11 +157,12 @@
     const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
     $('project-grid').innerHTML = state.order.map((id, i) => {
       const p = byId[id];
-      return `<article class="project-card" data-id="${p.id}" data-cats="${p.cats.join(' ')}" data-reveal="up" style="transition-delay:${(i % 3) * 90}ms">
+      return `<article class="project-card${p.wide ? ' wide' : ''}" data-id="${p.id}" data-cats="${p.cats.join(' ')}" data-reveal="up" style="transition-delay:${(i % 3) * 90}ms">
         <div class="pc-top"><span>${esc(tr(p.year))}</span><span class="pc-status">${esc(tr(p.status))}</span></div>
         <h3>${esc(tr(p.title))}</h3>
         <p>${esc(tr(p.tagline))}</p>
-        <div class="pc-tags">${p.tags.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+        <ul class="pc-points">${p.points.map((x) => `<li>${esc(tr(x))}</li>`).join('')}</ul>
+        <div class="pc-tags">${p.tags.slice(0, 5).map((t) => `<span>${esc(tr(t))}</span>`).join('')}</div>
         <button class="btn-details-trigger" aria-label="${esc(tr(UI.projets.details))} : ${esc(tr(p.title))}">${esc(tr(UI.projets.details))} →</button>
       </article>`;
     }).join('');
@@ -218,8 +231,9 @@
     switch (b.t) {
       case 'p': return `<p>${b[state.lang]}</p>`;
       case 'ul': return `<ul>${b.items.map((i) => `<li>${i[state.lang]}</li>`).join('')}</ul>`;
-      case 'metrics': return `<div class="metrics">${b.items.map((m) => `<div class="metric"><b>${esc(m.v)}</b><span>${esc(m[state.lang])}</span></div>`).join('')}</div>`;
+      case 'metrics': return `<div class="metrics">${b.items.map((m) => `<div class="metric"><b>${esc(tr(m.v))}</b><span>${esc(m[state.lang])}</span></div>`).join('')}</div>`;
       case 'note': return `<div class="note"><h4>${esc(tr(b.title))}</h4><p>${b[state.lang]}</p></div>`;
+      case 'flow': return `<ol class="flow">${b.steps.map((x) => `<li><h4>${esc(tr(x.title))}</h4><p>${x[state.lang]}</p></li>`).join('')}</ol>`;
       case 'table': return `<table><thead><tr>${b.head.map((h) => `<th>${esc(tr(h))}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(tr(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       case 'img': return `<figure><img src="${b.src}" alt="${esc(b[state.lang])}" loading="lazy"><figcaption>${esc(b[state.lang])}</figcaption></figure>`;
       default: return '';
@@ -236,7 +250,7 @@
     $('modal-links').innerHTML = p.links.map((l) => `<a class="link-pill ${l.kind === 'live' ? 'live' : ''}" href="${l.href}" target="_blank" rel="noopener">${l.kind === 'github' ? GH_ICON : '↗'} ${esc(tr(l.label))}</a>`).join('');
     $('modal-tabs').innerHTML = p.tabs.map((t) => `<button role="tab" id="tab-${t.id}" aria-selected="${t.id === tab.id}" aria-controls="modal-body" data-tab="${t.id}" tabindex="${t.id === tab.id ? 0 : -1}">${esc(tr(t.label))}</button>`).join('');
     $('modal-body').setAttribute('aria-labelledby', 'tab-' + tab.id);
-    $('modal-body').innerHTML = tab.blocks.map(renderBlock).join('') + `<div class="modal-tech">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>`;
+    $('modal-body').innerHTML = tab.blocks.map(renderBlock).join('') + `<div class="modal-tech">${p.tags.map((t) => `<span>${esc(tr(t))}</span>`).join('')}</div>`;
     const idx = state.order.indexOf(p.id);
     const prev = PROJECTS.find((x) => x.id === state.order[(idx - 1 + state.order.length) % state.order.length]);
     const next = PROJECTS.find((x) => x.id === state.order[(idx + 1) % state.order.length]);

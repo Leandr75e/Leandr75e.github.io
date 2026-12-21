@@ -126,6 +126,7 @@ window.Lab = (function () {
   const tr = (o) => (o && typeof o === 'object' && 'fr' in o) ? o[lang] : o;
   const nf = (x, d) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
   const sgn = (x, d) => (x >= 0 ? '+' : '−') + nf(Math.abs(x), d);
+  const pct = (x, d) => nf(x, d) + (lang === 'fr' ? ' %' : '%');
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
   const lossCol = () => (isDark() ? '#d77a68' : '#b3402e');
@@ -134,8 +135,8 @@ window.Lab = (function () {
     { k: 'S', min: 50, max: 150, step: 1, fmt: (v) => nf(v, 0), label: 's' },
     { k: 'K', min: 50, max: 150, step: 1, fmt: (v) => nf(v, 0), label: 'k' },
     { k: 'T', min: 0.05, max: 2, step: 0.05, fmt: (v) => nf(v, 2), label: 't' },
-    { k: 'sigma', min: 0.05, max: 0.8, step: 0.01, fmt: (v) => nf(v * 100, 0) + ' %', label: 'sigma' },
-    { k: 'r', min: 0, max: 0.1, step: 0.0025, fmt: (v) => nf(v * 100, 2) + ' %', label: 'r' }
+    { k: 'sigma', min: 0.05, max: 0.8, step: 0.01, fmt: (v) => pct(v * 100, 0), label: 'sigma' },
+    { k: 'r', min: 0, max: 0.1, step: 0.0025, fmt: (v) => pct(v * 100, 2), label: 'r' }
   ];
   const STRATS = ['call', 'put', 'straddle', 'strangle', 'bull', 'fly'];
   const MODES = ['price', 'delta', 'gamma', 'vega', 'theta'];
@@ -271,7 +272,7 @@ window.Lab = (function () {
     const iv = impliedVol(v, state.S, state.K, state.T, state.r, state.type);
     if (!isFinite(iv)) { o.textContent = tr(UI.lab.ivNone); return; }
     const d = (iv - state.sigma) * 100;
-    o.innerHTML = `${nf(iv * 100, 2)} % <small>${Math.abs(d) < 0.005 ? '= σ' : sgn(d, 2) + ' pts'}</small>`;
+    o.innerHTML = `${pct(iv * 100, 2)} <small>${Math.abs(d) < 0.005 ? '= σ' : sgn(d, 2) + ' pts'}</small>`;
   }
 
   /* ---------- Graphiques 2D ---------- */
@@ -467,7 +468,7 @@ window.Lab = (function () {
     ctx.strokeStyle = line; ctx.fillStyle = muted; ctx.textAlign = 'right';
     for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, y = Y(v); ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(w - m.r, y); ctx.stroke(); ctx.fillText(nf(v, 0), m.l - 8, y + 4); }
     ctx.textAlign = 'center';
-    [0, 0.5, 1].forEach((f) => ctx.fillText(nf(T * f, 2) + (f === 1 ? ' ' + (lang === 'fr' ? 'an' : 'y') : ''), X(T * f), h - m.b + 16));
+    [0, 0.5, 1].forEach((f) => ctx.fillText(nf(T * f, 2) + (f === 1 ? ' ' + tr(U.year) : ''), X(T * f), h - m.b + 16));
     // strikes
     ctx.setLineDash([5, 4]); ctx.strokeStyle = txt; ctx.globalAlpha = .55;
     [...new Set(legs.map((l) => l.k))].forEach((k) => { if (k < lo || k > hi) return; ctx.beginPath(); ctx.moveTo(m.l, Y(k)); ctx.lineTo(w - m.r, Y(k)); ctx.stroke(); });
@@ -637,7 +638,7 @@ window.Lab = (function () {
 
     const size = () => {
       const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
-      renderer.setSize(w, h, false); camera.aspect = w / h; SURF.rad = 4.1 * Math.pow(Math.max(1, 1.4 / (w / h)), 0.95); camera.updateProjectionMatrix(); SURF.dirty = true;
+      renderer.setSize(w, h, false); camera.aspect = w / h; SURF.rad = 5.1 * Math.pow(Math.max(1, 1.4 / (w / h)), 0.95); camera.updateProjectionMatrix(); SURF.dirty = true;
     };
     size();
     if (window.ResizeObserver) new ResizeObserver(size).observe(wrap); else window.addEventListener('resize', size);
@@ -653,14 +654,17 @@ window.Lab = (function () {
     dom.addEventListener('pointerup', end); dom.addEventListener('pointercancel', end);
 
     // La boucle ne tourne que lorsque la scène est visible
-    const loop = () => {
-      if (!SURF.vis) { SURF.running = false; return; }
+    const SPIN = 0.03;                // radians par seconde : un tour en 3 min 30
+    let prevT = 0;
+    const loop = (now) => {
+      if (!SURF.vis) { SURF.running = false; prevT = 0; return; }
+      const dt = prevT && now ? Math.min(0.1, (now - prevT) / 1000) : 0; if (now) prevT = now;
       requestAnimationFrame(loop);
-      if (!reduced && !SURF.drag && performance.now() - SURF.last > 3500) { SURF.theta += 0.0024; SURF.dirty = true; }
+      if (!reduced && !SURF.drag && performance.now() - SURF.last > 3500) { SURF.theta += SPIN * dt; SURF.dirty = true; }
       if (SURF.dirty) {
         const r = SURF.rad, c = Math.cos(SURF.phi);
         camera.position.set(r * c * Math.sin(SURF.theta), 0.3 + r * Math.sin(SURF.phi), r * c * Math.cos(SURF.theta));
-        camera.lookAt(0, 0.3, 0);
+        camera.lookAt(0, 0.16, 0);
         renderer.render(scene, camera); SURF.dirty = false;
       }
     };
@@ -712,7 +716,7 @@ window.Lab = (function () {
       const col = isDark() ? '#EFE9DC' : '#1A1A1A', U = UI.lab;
       const add = (txtL, x, y, z) => { const s = makeLabel(txtL, col); s.position.set(x, y, z); SURF.labels.add(s); };
       add(tr(U.axS) + ' →', 0, -0.02, 1.34); add(nf(smin, 0), -1, -0.02, 1.15); add(nf(smax, 0), 1, -0.02, 1.15);
-      add(tr(U.axT) + ' →', 1.5, -0.02, 0); add(nf(TMIN, 2) + ' an', 1.3, -0.02, 1); add(nf(TMAX, 0) + ' ans', 1.3, -0.02, -1);
+      add(tr(U.axT) + ' →', 1.5, -0.02, 0); add(nf(TMIN, 2) + ' ' + tr(U.year), 1.3, -0.02, 1); add(nf(TMAX, 0) + ' ' + tr(U.years), 1.3, -0.02, -1);
       add(tr(U.modes[mode]), 0, 1.32, 0);
     }
     SURF.dirty = true;
