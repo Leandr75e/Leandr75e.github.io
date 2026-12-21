@@ -104,11 +104,6 @@
       <div class="scroll-cue" aria-hidden="true"><span id="scroll-label"></span><i></i></div>
     </section>
 
-    <!-- CHIFFRES CLÉS -->
-    <section class="container figures-section" aria-label="Chiffres clés">
-      <div class="figures" id="figures"></div>
-    </section>
-
     <!-- PROFIL -->
     <section id="profil" class="container">
       <span class="section-tag" id="profil-tag"></span>
@@ -124,40 +119,69 @@
       <div class="timeline-container" id="timeline"></div>
     </section>
 
-    <!-- LAB : pricer interactif -->
+    <!-- LAB : desk de pricing interactif -->
     <section id="lab" class="container">
       <span class="section-tag" id="lab-tag"></span>
       <h2 class="section-title" id="lab-title"></h2>
       <p class="lead" id="lab-intro"></p>
       <div class="lab-grid">
         <div class="lab-panel" data-reveal="left">
-          <div class="seg seg-small" role="radiogroup" id="lab-type"></div>
+          <h3 class="mini-title first" id="lab-struct-title"></h3>
+          <div class="seg-grid" role="radiogroup" id="lab-type"></div>
+          <p class="struct-desc" id="lab-struct-desc"></p>
           <div class="sliders" id="lab-sliders"></div>
           <div class="price-box">
             <span class="price-label" id="lab-price-label"></span>
             <span class="price-value" id="lab-price">—</span>
           </div>
+          <dl class="strat-stats" id="lab-strat"></dl>
           <h3 class="mini-title" id="lab-greeks-title"></h3>
           <dl class="greeks" id="lab-greeks"></dl>
+          <div class="iv-box" id="iv-box">
+            <h3 class="mini-title" id="iv-title"></h3>
+            <div class="iv-row"><label for="iv-price" id="iv-price-l"></label><input type="number" id="iv-price" step="0.01" min="0" inputmode="decimal"></div>
+            <div class="iv-row"><span id="iv-out-l"></span><output id="iv-out">—</output></div>
+            <p class="chart-note" id="iv-note"></p>
+          </div>
         </div>
         <div class="lab-charts" data-reveal="right">
           <div class="chart-card">
             <h3 class="mini-title" id="lab-chart1-title"></h3>
-            <canvas id="chart-payoff" aria-label="Graphique de la valeur de l’option" role="img"></canvas>
+            <canvas id="chart-payoff" aria-label="Graphique gain / perte de la structure" role="img"></canvas>
           </div>
-          <div class="chart-card">
+          <div class="chart-card" id="surface-card">
             <div class="chart-head">
-              <h3 class="mini-title" id="lab-chart2-title"></h3>
-              <div class="mc-controls">
-                <select id="mc-n" aria-label="Nombre de trajectoires"></select>
-                <button class="btn-editorial btn-small" id="mc-run"></button>
-              </div>
+              <h3 class="mini-title" id="lab-surf-title"></h3>
+              <div class="seg seg-small seg-flat" role="radiogroup" id="surf-modes"></div>
             </div>
-            <canvas id="chart-mc" aria-label="Graphique de convergence Monte-Carlo" role="img"></canvas>
-            <dl class="mc-stats" id="mc-stats"></dl>
-            <p class="chart-note" id="mc-note"></p>
+            <div class="surface-wrap" id="surface-wrap">
+              <span class="surf-now" id="surf-now"></span>
+            </div>
+            <div class="surf-legend"><span id="surf-min"></span><i id="surf-ramp"></i><span id="surf-max"></span></div>
+            <p class="surf-hint-line" id="surf-hint"></p>
           </div>
         </div>
+      </div>
+      <div class="chart-card lab-mc" data-reveal="up">
+        <div class="chart-head">
+          <h3 class="mini-title" id="lab-mc-title"></h3>
+          <div class="mc-controls">
+            <select id="mc-n" aria-label="Nombre de trajectoires"></select>
+            <button class="btn-editorial btn-small" id="mc-run"></button>
+          </div>
+        </div>
+        <div class="mc-grid">
+          <div>
+            <h4 class="sub-title" id="lab-fan-title"></h4>
+            <canvas id="chart-fan" aria-label="Trajectoires simulées et distribution à l’échéance" role="img"></canvas>
+          </div>
+          <div>
+            <h4 class="sub-title" id="lab-chart2-title"></h4>
+            <canvas id="chart-mc" aria-label="Graphique de convergence Monte-Carlo" role="img"></canvas>
+          </div>
+        </div>
+        <dl class="mc-stats" id="mc-stats"></dl>
+        <p class="chart-note" id="mc-note"></p>
       </div>
     </section>
 

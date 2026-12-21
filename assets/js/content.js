@@ -31,18 +31,11 @@ const UI = {
     hint: L('astuce : cliquez sur mon nom · déplacez les cartes', 'tip: click my name · drag the cards around'),
     scroll: L('Défiler', 'Scroll'),
     stats: [
-      { h: L('Master Ingénierie Économique et Financière', 'Master in Economic & Financial Engineering'), p: 'Paris Dauphine — PSL' },
+      { h: L('Master Ingénierie Économique et Financière', 'Master in Economic & Financial Engineering'), p: 'Paris Dauphine — PSL', logo: 'dauphine' },
       { h: L('Assistant Titrisation — Global Market Division', 'Securitisation Assistant — Global Market Division'), p: 'Crédit Agricole CIB' },
       { h: L('Monte-Carlo, MBG, modèle de Merton, machine learning', 'Monte-Carlo, GBM, Merton model, machine learning'), p: L('Modélisation & simulation', 'Modelling & simulation') }
     ]
   },
-  figures: [
-    { v: 18.8, dec: 1, suffix: '/20', l: L('Moyenne Erasmus+ à la TUC (S1 : 19,66/20)', 'Erasmus+ average at TUC (S1: 19.66/20)') },
-    { v: 0.97, dec: 2, suffix: '', l: L('R² du réseau MLP sur la volatilité implicite', 'R² of the MLP on implied volatility') },
-    { v: 100000, dec: 0, suffix: '', l: L('options simulées pour entraîner les modèles', 'simulated options used to train the models') },
-    { v: 13, dec: 0, suffix: '', l: L('projets documentés sur ce site', 'projects documented on this site') },
-    { v: 11, dec: 0, suffix: L(' ans', ' yrs'), l: L('d’escrime en compétition, niveau national', 'of competitive fencing, national level') }
-  ],
   profil: {
     tag: L('01 // Profil', '01 // Profile'),
     title: L('Vision & <span class="italic">compétences</span>', 'Vision &amp; <span class="italic">skills</span>')
@@ -55,27 +48,55 @@ const UI = {
   },
   lab: {
     tag: L('03 // Laboratoire', '03 // Laboratory'),
-    title: L('Le pricer <span class="italic">qui tourne</span><br>dans votre navigateur.', 'A pricer <span class="italic">running</span><br>in your browser.'),
+    title: L('Un desk de pricing <span class="italic">dans votre navigateur.</span>', 'A pricing desk <span class="italic">in your browser.</span>'),
     intro: L(
-      'Black-Scholes-Merton exact, grecques, et un Monte-Carlo qui converge sous vos yeux. Mêmes formules que mes dépôts Python, réécrites en JavaScript. Bougez les curseurs.',
-      'Exact Black-Scholes-Merton, Greeks, and a Monte-Carlo converging before your eyes. Same formulas as my Python repositories, rewritten in JavaScript. Move the sliders.'
+      'Black-Scholes-Merton exact, grecques, stratégies d’options, surface 3D, inversion de volatilité implicite et Monte-Carlo qui converge sous vos yeux. Mêmes formules que mes dépôts Python, réécrites en JavaScript : aucun serveur, tout se calcule ici. Bougez les curseurs, choisissez une structure, faites tourner la surface.',
+      'Exact Black-Scholes-Merton, Greeks, option strategies, a 3D surface, implied-volatility inversion and a Monte-Carlo converging before your eyes. Same formulas as my Python repositories, rewritten in JavaScript: no server, everything is computed right here. Move the sliders, pick a structure, spin the surface.'
     ),
-    call: L('Call', 'Call'), put: L('Put', 'Put'),
+    structure: L('Structure', 'Structure'),
+    st: {
+      call: L('Call', 'Call'), put: L('Put', 'Put'), straddle: L('Straddle', 'Straddle'),
+      strangle: L('Strangle', 'Strangle'), bull: L('Call spread', 'Call spread'), fly: L('Papillon', 'Butterfly')
+    },
+    sd: {
+      call: L('Droit d’acheter à K : gain illimité à la hausse, perte limitée à la prime.', 'Right to buy at K: unlimited upside, loss capped at the premium.'),
+      put: L('Droit de vendre à K : protège contre la baisse, perte limitée à la prime.', 'Right to sell at K: protects against a fall, loss capped at the premium.'),
+      straddle: L('Call + put au même strike : on parie sur l’ampleur du mouvement, pas sur sa direction.', 'Call + put at the same strike: a bet on the size of the move, not its direction.'),
+      strangle: L('Put et call hors de la monnaie : moins cher que le straddle, mais il faut un mouvement plus fort.', 'Out-of-the-money put and call: cheaper than a straddle, but it needs a bigger move.'),
+      bull: L('Achat d’un call K, vente d’un call K + w : gain plafonné, prime réduite.', 'Buy a call at K, sell a call at K + w: capped gain, reduced premium.'),
+      fly: L('Deux ailes achetées, deux options centrales vendues : on parie que le spot reste près de K.', 'Two wings bought, two central options sold: a bet that spot stays near K.')
+    },
     s: L('Spot S₀', 'Spot S₀'), k: L('Strike K', 'Strike K'), t: L('Maturité T (ans)', 'Maturity T (years)'),
     sigma: L('Volatilité σ', 'Volatility σ'), r: L('Taux sans risque r', 'Risk-free rate r'),
-    price: L('Prix BSM', 'BSM price'),
-    greeks: L('Grecques', 'Greeks'),
+    price: L('Prime BSM', 'BSM premium'),
+    premium: L('Prime nette', 'Net premium'), maxGain: L('Gain max.', 'Max gain'), maxLoss: L('Perte max.', 'Max loss'),
+    breakeven: L('Seuils de rentabilité', 'Break-evens'), unlimited: L('illimité', 'unlimited'),
+    greeks: L('Grecques de la structure', 'Greeks of the structure'),
     vega: L('vega (par pt de vol)', 'vega (per vol pt)'), theta: L('thêta (par jour)', 'theta (per day)'), rho: L('rho (par pt de taux)', 'rho (per rate pt)'),
-    chart1: L('Valeur de l’option selon le spot', 'Option value vs spot'),
-    chart1a: L('Aujourd’hui (BSM)', 'Today (BSM)'), chart1b: L('À l’échéance (payoff)', 'At expiry (payoff)'),
-    chart2: L('Convergence Monte-Carlo vers Black-Scholes', 'Monte-Carlo convergence to Black-Scholes'),
+    ivTitle: L('Volatilité implicite', 'Implied volatility'),
+    ivPrice: L('Prix de marché observé', 'Observed market price'),
+    ivOut: L('σ implicite', 'Implied σ'),
+    ivNone: L('hors bornes', 'out of bounds'),
+    ivNote: L('Modifiez le prix : Black-Scholes est inversé numériquement (bissection). C’est le problème que mon modèle de machine learning cherche à approximer.', 'Edit the price: Black-Scholes is inverted numerically (bisection). It is the problem my machine-learning model tries to approximate.'),
+    pnlTitle: L('Gain / perte selon le spot', 'Profit / loss vs spot'),
+    pnlNow: L('Aujourd’hui', 'Today'), pnlExp: L('À l’échéance', 'At expiry'),
+    surfTitle: L('Surface 3D : valeur selon spot × maturité', '3D surface: value vs spot × maturity'),
+    surfAria: L('Surface 3D interactive de la valeur de la structure', 'Interactive 3D surface of the structure value'),
+    modes: { price: L('Prix', 'Price'), delta: L('Delta', 'Delta'), gamma: L('Gamma', 'Gamma'), vega: L('Vega', 'Vega'), theta: L('Thêta', 'Theta') },
+    axS: L('Spot', 'Spot'), axT: L('Maturité', 'Maturity'),
+    drag: L('↻ glisser pour tourner', '↻ drag to rotate'),
+    mcTitle: L('Monte-Carlo : du hasard au prix', 'Monte-Carlo: from randomness to a price'),
+    fanTitle: L('Trajectoires simulées & distribution à l’échéance', 'Simulated paths & distribution at expiry'),
+    convTitle: L('Convergence vers Black-Scholes', 'Convergence to Black-Scholes'),
+    pathsLeg: L('Trajectoires (gagnantes en bronze)', 'Paths (winners in bronze)'), strikeLeg: L('Strike(s)', 'Strike(s)'),
+    histSim: L('Simulé vs log-normale', 'Simulated vs lognormal'), histTheo: L('Loi log-normale', 'Lognormal law'),
     run: L('Lancer la simulation', 'Run simulation'),
     paths: L('trajectoires', 'paths'),
     mcPrice: L('Estimation MC', 'MC estimate'),
     se: L('Erreur standard', 'Standard error'),
     ci: L('IC à 95 %', '95 % CI'),
     err: L('Écart vs BSM', 'Gap vs BSM'),
-    note: L('Convergence en 1/√N : pour diviser l’erreur par 10, il faut 100 fois plus de trajectoires.', 'Convergence is 1/√N: to cut the error by 10 you need 100× more paths.'),
+    note: L('Les trajectoires de gauche utilisent un mouvement brownien géométrique ; l’histogramme se superpose à la loi log-normale théorique. Convergence en 1/√N : pour diviser l’erreur par 10, il faut 100 fois plus de trajectoires.', 'The paths on the left follow a geometric Brownian motion; the histogram overlays the theoretical lognormal law. Convergence is 1/√N: to cut the error by 10 you need 100× more paths.'),
     bsLine: L('Prix BSM exact', 'Exact BSM price'),
     mcLine: L('Estimation MC', 'MC estimate'),
     band: L('IC 95 %', '95 % CI')
@@ -301,6 +322,7 @@ const EDUCATION = [
     date: L('2026 — Présent', '2026 — Present'),
     title: L('Master 272 — Ingénierie économique et financière (apprentissage)', 'Master 272 — Economic & Financial Engineering (apprenticeship)'),
     org: 'Paris Dauphine — PSL',
+    logo: 'dauphine',
     bullets: L(
       ['Finance de marché, produits dérivés, informatique pour la finance de marché, modélisation financière, VBA.'],
       ['Capital markets, derivatives, computing for market finance, financial modelling, VBA.']
@@ -311,6 +333,7 @@ const EDUCATION = [
     date: L('2025 — 2026', '2025 — 2026'),
     title: L('Mobilité Erasmus+ — Production Engineering & Management', 'Erasmus+ exchange — Production Engineering & Management'),
     org: 'Technical University of Crete · La Canée, Grèce',
+    logo: 'tuc',
     bullets: L(
       [
         '63 ECTS, mention Excellent, 18,8/20 (S1 : 19,66/20).',
@@ -327,6 +350,7 @@ const EDUCATION = [
     date: L('2023 — 2026', '2023 — 2026'),
     title: L('Licence d’Économie — parcours international', 'Bachelor in Economics — international track'),
     org: 'Université de Limoges',
+    logo: 'limoges',
     bullets: L(
       ['Mention Très Bien.', 'Major en Mathématiques, Statistiques quantitatives, Macroéconomie ; Finance internationale, Économétrie.'],
       ['"Très Bien" distinction.', 'Top grades in Mathematics, Quantitative Statistics, Macroeconomics; International Finance, Econometrics.']
@@ -738,28 +762,166 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'modeles-excel',
+    id: 'excel-dashboard-risque',
     cats: ['quant'],
-    year: L('2024 — 2025', '2024 — 2025'),
-    status: L('Outils d’analyse', 'Analysis tools'),
-    title: L('Modèles Excel & VBA : private equity, SCPI, suivi de portefeuille', 'Excel & VBA models: private equity, SCPI, portfolio tracking'),
-    tagline: L('Des classeurs minutieux, utilisés dans de vrais diagnostics patrimoniaux.', 'Meticulous workbooks used in real wealth diagnostics.'),
-    tags: ['Excel', 'VBA', 'Private equity', 'SCPI'],
+    year: L('Nov. 2025 — 2026', 'Nov. 2025 — 2026'),
+    status: L('Classeur Excel', 'Excel workbook'),
+    title: L('Dashboard de risque de portefeuille sous Excel', 'Portfolio risk dashboard in Excel'),
+    tagline: L('Merton, mouvement brownien géométrique, VaR et frontière efficiente : tout par formules, sans macro.', 'Merton, geometric Brownian motion, VaR and efficient frontier: all by formulas, no macros.'),
+    tags: ['Excel', 'Monte-Carlo', 'VaR', 'Markowitz'],
     links: [],
     tabs: [
       {
         id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
-          P('Simulateurs d’allocation de fonds de private equity, tableau de bord SCPI et suivi de portefeuille : des outils construits pour les diagnostics patrimoniaux et les projets d’investissement de mes stages.',
-            'Private-equity allocation simulators, an SCPI dashboard and portfolio tracking: tools built for the wealth diagnostics and investment projects of my internships.'),
+          P('Un classeur de 13 onglets qui va de la donnée de marché à la décision : on choisit une allocation parmi plusieurs portefeuilles, un capital initial et un horizon, et le tableau de bord affiche rendement espéré, volatilité, VaR à 95 % et 99 % et simulations. Douze actifs : grandes valeurs internationales, or, argent et indice de volatilité.',
+            'A 13-sheet workbook that goes from market data to a decision: pick an allocation among several portfolios, an initial capital and a horizon, and the dashboard shows expected return, volatility, 95 % and 99 % VaR and simulations. Twelve assets: large international stocks, gold, silver and the volatility index.'),
+          MET([['13', 'onglets', 'sheets'], ['≈ 49 000', 'formules', 'formulas'], ['8', 'graphiques', 'charts'], ['12', 'actifs suivis', 'tracked assets']])
+        ]
+      },
+      {
+        id: 'technique', label: L('Méthodes', 'Methods'), blocks: [
           UL([
-            ['Calculateurs de rentabilité d’actifs réels et simulations de flux.', 'Real-asset profitability calculators and cash-flow simulations.'],
-            ['Automatisations VBA pour fiabiliser et accélérer les mises à jour.', 'VBA automation to make updates reliable and fast.']
+            ['<b>Simulation</b> : portefeuille simulé à la manière de Merton (log-rendements, μ et σ quotidiens du portefeuille), puis projection par mouvement brownien géométrique. Chaque onglet de simulation compte plus de 16 000 formules.', '<b>Simulation</b>: portfolio simulated Merton-style (log-returns, daily μ and σ of the portfolio), then projected with a geometric Brownian motion. Each simulation sheet holds over 16,000 formulas.'],
+            ['<b>VaR à 95 % et 99 %</b> : approches analytique (variance-covariance) et historique, en relatif et en absolu, avec comptage des violations pour backtester le modèle.', '<b>95 % and 99 % VaR</b>: analytical (variance-covariance) and historical approaches, relative and absolute, with breach counts to backtest the model.'],
+            ['<b>Frontière efficiente</b> : dix portefeuilles efficients avec et sans vente à découvert, plus les portefeuilles de rendement maximal, minimal et de variance minimale, comparés dans un onglet dédié.', '<b>Efficient frontier</b>: ten efficient portfolios with and without short-selling, plus the maximum-return, minimum-return and minimum-variance portfolios, compared on a dedicated sheet.'],
+            ['<b>Statistiques</b> : matrices de corrélation et de covariance, moments des rendements, jeu de données de 1 000 lignes.', '<b>Statistics</b>: correlation and covariance matrices, return moments, a 1,000-row dataset.'],
+            ['<b>Tableau de bord</b> : choix du portefeuille, capital, horizon, bouton de rechargement et quatre graphiques.', '<b>Dashboard</b>: portfolio choice, capital, horizon, a reload button and four charts.']
           ])
+        ]
+      },
+      {
+        id: 'structure', label: L('Structure du classeur', 'Workbook layout'), blocks: [
+          TABLE([L('Onglet', 'Sheet'), L('Rôle', 'Role')], [
+            ['DASHBOARD', L('Choix du portefeuille, KPI (rendement espéré, volatilité, VaR 95 / 99 %), graphiques', 'Portfolio choice, KPIs (expected return, volatility, 95 / 99 % VaR), charts')],
+            ['Simulation (Merton)', L('Trajectoires du portefeuille, log-rendements, μ et σ', 'Portfolio paths, log-returns, μ and σ')],
+            ['Forward simulations (GBM)', L('Projection à terme par mouvement brownien géométrique', 'Forward projection with a geometric Brownian motion')],
+            ['VaR', L('VaR analytique et historique, violations', 'Analytical and historical VaR, breaches')],
+            ['Correlation / Covariance', L('Matrices entre les 12 actifs', 'Matrices across the 12 assets')],
+            ['Efficient PFs', L('Portefeuilles efficients, avec et sans vente à découvert', 'Efficient portfolios, with and without short-selling')],
+            ['Comparaison · Moments', L('Comparaison des allocations et statistiques des rendements', 'Allocation comparison and return statistics')],
+            ['DATASET · Index', L('Données de prix et indices de calcul', 'Price data and calculation indices')]
+          ])
+        ]
+      },
+      {
+        id: 'limites', label: L('Périmètre', 'Scope'), blocks: [
+          NOTE('Outil d’analyse personnel', 'Personal analysis tool',
+            'Le classeur n’est pas publié : il contient mon allocation personnelle. Une version Streamlit en Python reprend la frontière efficiente, le Monte-Carlo et la VaR (voir « Recherche quantitative »). Les rendements y sont supposés gaussiens : l’outil sert à comparer des allocations et à comprendre le risque, pas à prédire.',
+            'The workbook is not published: it holds my personal allocation. A Python Streamlit version reproduces the efficient frontier, the Monte-Carlo and the VaR (see “Quantitative research”). Returns are assumed Gaussian: the tool is for comparing allocations and understanding risk, not for forecasting.')
+        ]
+      }
+    ]
+  },
+  {
+    id: 'excel-simulateur-private-equity',
+    cats: ['quant'],
+    year: L('Juillet 2025', 'July 2025'),
+    status: L('Classeur Excel', 'Excel workbook'),
+    title: L('Simulateur de financement d’un portefeuille de private equity', 'Private-equity portfolio financing simulator'),
+    tagline: L('Tirages par millésime, crédit in fine, distributions, TRI : et un stress test.', 'Drawdowns by vintage, bullet loan, distributions, IRR: plus a stress test.'),
+    tags: ['Excel', 'Private equity', 'TRI', 'Stress test'],
+    links: [],
+    tabs: [
+      {
+        id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
+          P('Classeur de simulation qui évalue un engagement dans des fonds de private equity financé en partie par un crédit : combien faut-il tirer chaque année, quand reviennent les distributions, quel est l’effort d’épargne et quel TRI en résulte, avec et sans effet de levier.',
+            'Simulation workbook that evaluates a commitment to private-equity funds partly financed by a loan: how much must be drawn each year, when distributions come back, what the savings effort is and what IRR results, with and without leverage.'),
+          MET([['7', 'onglets de scénarios', 'scenario sheets'], ['≈ 6 800', 'formules', 'formulas'], ['7', 'millésimes de fonds', 'fund vintages'], ['1', 'stress test dédié', 'dedicated stress test']])
+        ]
+      },
+      {
+        id: 'technique', label: L('Modèle', 'Model'), blocks: [
+          UL([
+            ['<b>Financement</b> : montant, type de crédit (in fine), durée et différé en mois, taux nominal, assurance, frais de dossier, de garantie et de courtage, ligne tirable et tirage maximal, apport, impôt sur les plus-values.', '<b>Financing</b>: amount, loan type (bullet), duration and deferral in months, nominal rate, insurance, application, guarantee and brokerage fees, drawable line and maximum drawdown, down-payment, capital-gains tax.'],
+            ['<b>Programme d’investissement</b> : engagements et tirages par millésime, croissance des tirages d’une année sur l’autre, multiple du capital par millésime.', '<b>Investment programme</b>: commitments and drawdowns by vintage, year-on-year growth of drawdowns, capital multiple by vintage.'],
+            ['<b>Distributions</b> : taux de distribution initial, réinvestissement, remboursement de la ligne tirable.', '<b>Distributions</b>: initial distribution rate, reinvestment, repayment of the drawable line.'],
+            ['<b>Résultats</b> : flux net de trésorerie annuel et cumulé, effort d’épargne (intérêts), TRI brut sans capitalisation et TRI après financement.', '<b>Results</b>: annual and cumulative net cash-flow, savings effort (interest), gross IRR without compounding and IRR after financing.'],
+            ['<b>Scénarios</b> : un cas global, cinq cas détaillés à hypothèses différentes et un stress test « mauvaises distributions les premières années, meilleures ensuite ».', '<b>Scenarios</b>: one global case, five detailed cases with different assumptions and a stress test “poor distributions in the first years, better afterwards”.']
+          ])
+        ]
+      },
+      {
+        id: 'limites', label: L('Périmètre', 'Scope'), blocks: [
+          NOTE('Cas anonymisé', 'Anonymised case',
+            'Les montants et l’identité du cas étudié ne sont volontairement pas publiés. Les rendements des fonds sont des hypothèses de scénario, pas des prévisions : le but est de mesurer la sensibilité du TRI et de l’effort d’épargne au calendrier des distributions.',
+            'Amounts and the identity of the studied case are deliberately not published. Fund returns are scenario assumptions, not forecasts: the point is to measure how sensitive IRR and savings effort are to the timing of distributions.')
+        ]
+      }
+    ]
+  },
+  {
+    id: 'excel-suivi-epargne-scpi',
+    cats: ['quant'],
+    year: '2025',
+    status: L('Classeur Excel', 'Excel workbook'),
+    title: L('Tableau de bord de suivi d’épargne : contrats et SCPI', 'Savings tracking dashboard: contracts and SCPI'),
+    tagline: L('Du versement au rendement : un reporting patrimonial lisible par le client.', 'From contribution to return: a wealth report a client can read.'),
+    tags: ['Excel', 'SCPI', 'Reporting', 'Gestion de patrimoine'],
+    links: [],
+    tabs: [
+      {
+        id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
+          P('Modèle de reporting pour le suivi annuel d’un portefeuille d’épargne (contrats d’assurance-vie, SCPI) : valeur en début d’année, versements, retraits et dividendes, valeur de fin, performance en valeur et en pourcentage.',
+            'Reporting template for the yearly follow-up of a savings portfolio (life-insurance contracts, SCPI): opening value, contributions, withdrawals and dividends, closing value, performance in value and percent.'),
+          MET([['2', 'onglets (synthèse + valorisation 2025)', 'sheets (summary + 2025 valuation)'], ['2', 'graphiques', 'charts'], ['≈ 210', 'formules', 'formulas']])
+        ]
+      },
+      {
+        id: 'technique', label: L('Contenu', 'Content'), blocks: [
+          UL([
+            ['<b>Synthèse par années</b> : valeur de début, versements, retraits et dividendes, valeur de fin, performance, avec le cumul du capital net (versements − retraits).', '<b>Yearly summary</b>: opening value, contributions, withdrawals and dividends, closing value, performance, with cumulative net capital (contributions − withdrawals).'],
+            ['<b>Valorisation 2025</b> : épargne nette constatée au 31/12/2024 et au 31/12/2025 pour chaque contrat ou SCPI, performance en valeur et en pourcentage, total.', '<b>2025 valuation</b>: net savings recorded at 31/12/2024 and 31/12/2025 for each contract or SCPI, performance in value and percent, total.'],
+            ['<b>Adéquation</b> : cases pour confirmer que les solutions et le risque du portefeuille correspondent à la situation et au profil de risque du client, avec la date du recueil d’informations patrimoniales.', '<b>Suitability</b>: checks confirming that the solutions and the portfolio risk match the client’s situation and risk profile, with the date of the wealth-information review.'],
+            ['<b>Investissement progressif</b> : itérations, montant investi et montant constaté, objectif de performance, performance annualisée, validation.', '<b>Staged investment</b>: iterations, amount invested and amount recorded, performance target, annualised performance, validation.']
+          ])
+        ]
+      },
+      {
+        id: 'limites', label: L('Périmètre', 'Scope'), blocks: [
+          NOTE('Modèle repris et adapté', 'Adapted template',
+            'Basé sur un modèle existant, que j’ai adapté et mis à jour pour 2025. Aucune donnée de client n’est publiée.',
+            'Based on an existing template that I adapted and updated for 2025. No client data is published.')
+        ]
+      }
+    ]
+  },
+  {
+    id: 'excel-suivi-positions',
+    cats: ['quant'],
+    year: L('2025 — 2026', '2025 — 2026'),
+    status: L('Classeur Excel', 'Excel workbook'),
+    title: L('Classeur de suivi de positions multi-actifs', 'Multi-asset position-tracking workbook'),
+    tagline: L('Prix, quantités, plus-values, exposition et bilan : un back-office personnel sous Excel.', 'Prices, quantities, gains, exposure and balance: a personal back-office in Excel.'),
+    tags: ['Excel', 'Suivi de portefeuille', 'Reporting'],
+    links: [{ kind: 'github', href: GITHUB + '/crypto-portfolio-tracker', label: L('Tableau de bord associé (GitHub)', 'Companion dashboard (GitHub)') }],
+    tabs: [
+      {
+        id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
+          P('Un classeur de 9 onglets qui tient le registre d’un portefeuille d’actifs numériques : prix, quantités détenues, prix moyen d’achat, arbitrages, plus-values, exposition et bilan. C’est la source de données du tableau de bord Streamlit présenté dans le projet « Crypto portfolio tracker ».',
+            'A 9-sheet workbook that keeps the ledger of a digital-asset portfolio: prices, quantities held, average purchase price, rebalancing trades, gains, exposure and balance. It is the data source of the Streamlit dashboard presented in the “Crypto portfolio tracker” project.'),
+          MET([['9', 'onglets', 'sheets'], ['≈ 45 000', 'formules', 'formulas']])
+        ]
+      },
+      {
+        id: 'technique', label: L('Structure', 'Structure'), blocks: [
+          TABLE([L('Onglet', 'Sheet'), L('Rôle', 'Role')], [
+            ['RECAP', L('Pondérations, prix actuel vs prix d’entrée, performance par rapport au prix moyen d’achat', 'Weights, current vs entry price, performance against the average purchase price')],
+            ['ARBITRAGES', L('Journal des arbitrages entre positions', 'Log of rebalancing trades')],
+            ['HISTORIQUE · PV (%)', L('Valeur dans le temps et plus-values en pourcentage', 'Value over time and gains in percent')],
+            ['Exposition', L('Exposition par actif au fil du temps', 'Exposure by asset over time')],
+            ['PRIX · QUANTITÉS', L('Grilles de prix et de quantités qui alimentent tous les calculs', 'Price and quantity grids that feed every calculation')],
+            ['BILAN', L('Capital de départ vs portefeuille actuel, ROI', 'Starting capital vs current portfolio, ROI')]
+          ])
+        ]
+      },
+      {
+        id: 'limites', label: L('Périmètre', 'Scope'), blocks: [
+          NOTE('Données réelles non publiées', 'Real data not published',
+            'Le classeur contient des données réelles : seule une version avec données synthétiques est publiée, dans le dépôt du tracker Streamlit. Il montre surtout comment structurer un registre de positions pour que toutes les mesures (performance, exposition, plus-values) se recalculent à partir de deux grilles : prix et quantités.',
+            'The workbook holds real data: only a version with synthetic data is published, in the Streamlit tracker repository. It mostly shows how to structure a position ledger so every measure (performance, exposure, gains) is recomputed from two grids: prices and quantities.')
         ]
       }
     ]
   }
 ];
 
-/* Nombre de projets affiché dans les chiffres clés */
-UI.figures[3].v = PROJECTS.length;

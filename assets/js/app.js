@@ -68,7 +68,7 @@
     $('cta2').textContent = tr(H.cta2);
     $('hero-hint').textContent = tr(H.hint);
     $('scroll-label').textContent = tr(H.scroll);
-    $('hero-stats').innerHTML = H.stats.map((s) => `<div class="stat-item draggable"><h3>${esc(tr(s.h))}</h3><p>${esc(tr(s.p))}</p></div>`).join('');
+    $('hero-stats').innerHTML = H.stats.map((s) => `<div class="stat-item draggable"><div class="stat-text"><h3>${esc(tr(s.h))}</h3><p>${esc(tr(s.p))}</p></div>${s.logo ? logoChip(s.logo) : ''}</div>`).join('');
 
     $('profil-tag').textContent = tr(UI.profil.tag);
     $('profil-title').innerHTML = tr(UI.profil.title);
@@ -101,11 +101,15 @@
     ).join('');
   }
 
-  function renderFigures() {
-    $('figures').innerHTML = UI.figures.map((f, i) => {
-      const suf = tr(f.suffix);
-      return `<div class="figure" data-reveal="up" style="transition-delay:${i * 90}ms"><b data-count="${f.v}" data-dec="${f.dec}" data-suffix="${esc(suf)}">${nfmt(f.v, f.dec)}${esc(suf)}</b><span>${esc(tr(f.l))}</span></div>`;
-    }).join('');
+  /* Logos des établissements (puce blanche : lisible en clair comme en sombre) */
+  const LOGOS = {
+    dauphine: { src: 'assets/img/logos/dauphine.svg', alt: 'Université Paris Dauphine - PSL', cls: 'wide' },
+    tuc: { src: 'assets/img/logos/tuc.png', alt: 'Technical University of Crete', cls: 'tall' },
+    limoges: { src: 'assets/img/logos/limoges.png', alt: 'Université de Limoges', cls: 'wide' }
+  };
+  function logoChip(k) {
+    const l = LOGOS[k]; if (!l) return '';
+    return `<span class="logo-chip ${l.cls}"><img src="${l.src}" alt="${esc(l.alt)}" decoding="async"></span>`;
   }
 
   function renderBento() {
@@ -122,7 +126,7 @@
     const items = state.parcours === 'exp' ? EXPERIENCE : EDUCATION;
     $('timeline').innerHTML = items.map((it, i) => `
       <div class="timeline-item draggable" data-reveal="up" style="transition-delay:${i * 90}ms">
-        <div class="timeline-date">${esc(tr(it.date))}</div>
+        <div class="timeline-date">${esc(tr(it.date))}${it.logo ? logoChip(it.logo) : ''}</div>
         <div class="timeline-content">
           <h3>${esc(tr(it.title))}</h3>
           <div class="timeline-company">${esc(it.org)}</div>
@@ -194,8 +198,8 @@
     });
   }
 
-  /* ---------- Révélations & compteurs ---------- */
-  let revealIO = null, countIO = null;
+  /* ---------- Révélations ---------- */
+  let revealIO = null;
   function observeReveal() {
     if (!revealIO) {
       revealIO = new IntersectionObserver((entries) => {
@@ -203,21 +207,6 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     }
     $$('[data-reveal]:not(.in)').forEach((el) => revealIO.observe(el));
-    if (!countIO) {
-      countIO = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          countIO.unobserve(en.target);
-          const b = en.target.querySelector('b'); if (!b || b.dataset.done) return;
-          b.dataset.done = '1';
-          const end = parseFloat(b.dataset.count), dec = parseInt(b.dataset.dec, 10), suf = b.dataset.suffix || '';
-          if (!hasG || reduced) return;
-          const o = { v: 0 };
-          gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: () => { b.textContent = nfmt(o.v, dec) + suf; }, onComplete: () => { b.textContent = nfmt(end, dec) + suf; } });
-        });
-      }, { threshold: 0.5 });
-    }
-    $$('.figure').forEach((f) => { const b = f.querySelector('b'); if (!b.dataset.done) { if (hasG && !reduced) b.textContent = nfmt(0, parseInt(b.dataset.dec, 10)) + (b.dataset.suffix || ''); countIO.observe(f); } });
   }
 
   /* ---------- Fiche projet (sous-onglets) ---------- */
@@ -231,7 +220,7 @@
       case 'ul': return `<ul>${b.items.map((i) => `<li>${i[state.lang]}</li>`).join('')}</ul>`;
       case 'metrics': return `<div class="metrics">${b.items.map((m) => `<div class="metric"><b>${esc(m.v)}</b><span>${esc(m[state.lang])}</span></div>`).join('')}</div>`;
       case 'note': return `<div class="note"><h4>${esc(tr(b.title))}</h4><p>${b[state.lang]}</p></div>`;
-      case 'table': return `<table><thead><tr>${b.head.map((h) => `<th>${esc(tr(h))}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      case 'table': return `<table><thead><tr>${b.head.map((h) => `<th>${esc(tr(h))}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(tr(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       case 'img': return `<figure><img src="${b.src}" alt="${esc(b[state.lang])}" loading="lazy"><figcaption>${esc(b[state.lang])}</figcaption></figure>`;
       default: return '';
     }
@@ -515,7 +504,6 @@
   function renderAll() {
     renderChrome();
     renderHeroTitle();
-    renderFigures();
     renderBento();
     renderParcours();
     renderProjects();
