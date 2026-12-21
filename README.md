@@ -1,0 +1,19 @@
+# Portfolio — Léandre Lanzas Perez
+
+Site statique (HTML / CSS / JavaScript, sans étape de build) publié avec GitHub Pages : **https://leandr75e.github.io**
+
+## Fonctionnalités
+- Fond animé : trajectoires Monte-Carlo (Three.js) dessinées au fil du scroll
+- Pricer Black-Scholes-Merton + simulation Monte-Carlo interactive (100 % navigateur)
+- Fiches projets à sous-onglets, liens directs (`#projet/<id>/<onglet>`)
+- Cartes déplaçables (souris) avec échange par glisser-déposer
+- Français / anglais, thème clair / sombre, accessible au clavier, `prefers-reduced-motion` respecté
+
+## Modifier le contenu
+Tout le texte est dans `assets/js/content.js` (FR et EN côte à côte). Le design est dans `assets/css/style.css`, la mécanique dans `assets/js/app.js`.
+
+## Tester en local
+```
+python -m http.server 8000
+```
+puis ouvrir http://localhost:8000

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leandr75e.github.io/sitemap.xml
