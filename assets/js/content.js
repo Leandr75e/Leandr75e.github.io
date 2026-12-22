@@ -411,7 +411,7 @@ const PROJECTS = [
         id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
           P('Les petites entreprises ont rarement les moyens de s’offrir une analyse financière. AFIA prend le bilan et le compte de résultat en PDF et produit un rapport : la situation, ce qui explique les évolutions du résultat et de la trésorerie, les points de vigilance et les actions à mener. Les documents ne quittent pas la machine. Je l’ai commencé il y a deux ans pour le plaisir (une première version a fait l’objet de ma thèse) et terminé en accéléré en décembre 2026.',
             'Small companies can rarely afford a financial analysis. AFIA takes the balance sheet and income statement as PDF and produces a report: the situation, what explains the changes in profit and cash, the warning signs and the actions to take. The documents never leave the machine. I started it two years ago for fun (a first version was the subject of my thesis) and finished it in a sprint in December 2026.'),
-          MET([['19/20', 'note de la thèse (1re version)', 'thesis grade (first version)'], ['20', 'ratios calculés par le code', 'ratios computed by code'], ['2', 'modèles locaux : texte et OCR', 'local models: text and OCR'], ['21', 'tests, sous Linux et Windows', 'tests, on Linux and Windows']])
+          MET([['19/20', 'note de la thèse (1re version)', 'thesis grade (first version)'], ['20', 'ratios calculés par le code', 'ratios computed by code'], ['2', 'modèles locaux : texte et OCR', 'local models: text and OCR'], ['25', 'tests, sous Linux et Windows', 'tests, on Linux and Windows']])
         ]
       },
       {
@@ -439,8 +439,8 @@ const PROJECTS = [
       {
         id: 'limites', label: L('Périmètre & suite', 'Scope & Next Steps'), blocks: [
           NOTE('Un produit terminé, pas encore utilisé en réel', 'A finished product, not yet used for real',
-            'La chaîne fonctionne de bout en bout sur des documents d’exemple, le formulaire officiel de liasse rempli de montants fictifs et des scans simulés. Elle n’a encore servi sur aucun dossier réel.',
-            'The chain runs end to end on sample documents, the official tax form filled with made-up amounts and simulated scans. It has not yet been used on any real case.'),
+            'La chaîne fonctionne de bout en bout sur des documents d’exemple, le formulaire officiel de liasse rempli de montants fictifs et des scans simulés. Un premier essai sur quatre comptes publiés a révélé des défauts, corrigés depuis ; les états collés en image dans un rapport restent mal lus. Elle n’a pas encore servi en situation réelle.',
+            'The chain runs end to end on sample documents, the official tax form filled with made-up amounts and simulated scans. A first trial on four published accounts revealed defects, since fixed; statements pasted as images inside a report are still poorly read. It has not yet been used in a real situation.'),
           UL([
             ['Suite : mesurer le taux d’erreur sur de vraies liasses, lire la liasse simplifiée (2033) et adapter les seuils à chaque secteur.', 'Next: measure the error rate on real filings, read the simplified form (2033) and adapt thresholds to each sector.']
           ])
