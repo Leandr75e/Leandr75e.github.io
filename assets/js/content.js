@@ -392,54 +392,54 @@ const PROJECTS = [
   {
     id: 'afia-agents-ia',
     cats: ['ia', 'quant'],
-    year: L('Été 2025', 'Summer 2025'),
+    year: L('2025 – 2026', '2025 – 2026'),
     status: L('Thèse · 19/20', 'Thesis · 19/20'),
     title: L('AFIA : agents IA d’analyse financière pour TPE/PME', 'AFIA: AI Agents for SME Financial Analysis'),
-    tagline: L('D’un bilan en PDF à un rapport d’analyse rédigé, avec des modèles qui tournent en local.', 'From a PDF balance sheet to a written analysis report, with models running locally.'),
+    tagline: L('D’un bilan en PDF, texte ou scanné, à un rapport d’analyse rédigé, avec des modèles qui tournent en local.', 'From a PDF balance sheet, digital or scanned, to a written analysis report, with models running locally.'),
     points: [
-      L('Extraction des comptes d’un PDF par LLM, puis audit automatique contre le document source', 'LLM extraction of accounts from a PDF, then automated audit against the source document'),
-      L('Ratios calculés en Python pur sur N et N-1 : l’arithmétique n’est jamais confiée au modèle', 'Ratios computed in plain Python for years N and N-1: arithmetic is never left to the model'),
-      L('Chaîne d’agents : diagnostic, comparaison sectorielle, synthèse et recommandations', 'Agent chain: diagnosis, sector benchmark, synthesis and recommendations')
+      L('Un agent coordinateur enchaîne lecture, OCR, contrôles, calculs et agents rédacteurs', 'A coordinator agent chains reading, OCR, checks, computations and writing agents'),
+      L('Ratios calculés par le code ; chaque chiffre cité par le modèle est vérifié', 'Ratios computed by code; every figure quoted by the model is checked'),
+      L('PDF scannés lus par un modèle OCR local', 'Scanned PDFs read by a local OCR model')
     ],
-    tags: ['Python', 'Ollama', 'Mixtral', 'Llama 3', 'Streamlit', L('RGPD', 'GDPR')],
-    links: [],
+    tags: ['Python', 'Ollama', 'Qwen 2.5', 'GLM-OCR', 'Streamlit', L('RGPD', 'GDPR')],
+    links: [{ kind: 'github', href: GITHUB + '/AFIA', label: L('Code sur GitHub', 'Code on GitHub') }],
     tabs: [
       {
         id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
-          P('Les petites entreprises ont rarement les moyens de s’offrir une analyse financière. AFIA est un prototype qui prend les comptes annuels d’une entreprise (bilan et compte de résultat en PDF) et produit un rapport rédigé : diagnostic, ratios, comparaison au secteur et recommandations. Les documents comptables sont traités par des modèles exécutés sur la machine, sans envoi à un service externe.',
-            'Small companies can rarely afford a financial analysis. AFIA is a prototype that takes a company’s annual accounts (balance sheet and income statement as PDF) and produces a written report: diagnosis, ratios, sector benchmark and recommendations. The accounting documents are processed by models running on the machine, with nothing sent to an external service.'),
-          MET([['19/20', 'note de la thèse', 'thesis grade'], [L('≈ 5 300', '≈ 5,300'), 'lignes de Python', 'lines of Python'], [L('≈ 15', '≈ 15'), 'ratios calculés sur N et N-1', 'ratios computed for N and N-1'], ['4', 'modèles de langage locaux', 'local language models']])
+          P('Les petites entreprises ont rarement les moyens de s’offrir une analyse financière. AFIA prend le bilan et le compte de résultat en PDF et produit un rapport : contrôles de cohérence, soldes, ratios, comparaison au secteur, diagnostic et recommandations. Les modèles tournent sur la machine, sans envoi des documents à un service externe. Une première version a fait l’objet de ma thèse (été 2025) ; je l’ai réécrite en décembre 2026.',
+            'Small companies can rarely afford a financial analysis. AFIA takes the balance sheet and income statement as PDF and produces a report: consistency checks, intermediate balances, ratios, sector comparison, diagnosis and recommendations. The models run on the machine, with no document sent to an external service. A first version was the subject of my thesis (summer 2025); I rewrote it in December 2026.'),
+          MET([['19/20', 'note de la thèse (1re version)', 'thesis grade (first version)'], ['20', 'ratios calculés par le code', 'ratios computed by code'], ['2', 'modèles locaux : rédaction et OCR', 'local models: writing and OCR'], ['12', 'tests automatisés', 'automated tests']])
         ]
       },
       {
         id: 'architecture', label: L('Architecture', 'Architecture'), blocks: [
           FLOW([
-            ['Extraction', 'Extraction', 'Interface Streamlit : lecture du PDF, puis trois passes de Llama 3 8B (valeurs brutes, rattachement aux postes comptables standards, JSON structuré). Un « auditeur » compare ensuite le JSON au texte d’origine et liste les divergences.', 'Streamlit interface: PDF reading, then three Llama 3 8B passes (raw values, mapping to standard accounting items, structured JSON). An “auditor” then compares the JSON with the original text and lists discrepancies.'],
-            ['Calculs', 'Calculations', 'Moteur déterministe : soldes intermédiaires de gestion puis ratios de rentabilité, de structure, de liquidité et d’activité, en N et N-1.', 'Deterministic engine: intermediate operating balances, then profitability, structure, liquidity and activity ratios for N and N-1.'],
-            ['Contexte sectoriel', 'Sector context', 'Un module génère, avec DeepSeek-R1, une demande d’étude adaptée au secteur et à la région ; l’étude obtenue sert de référence de comparaison.', 'A module uses DeepSeek-R1 to generate a study request tailored to the sector and region; the resulting study serves as the benchmark.'],
-            ['Préparation', 'Preparation', 'Découpage bilan / compte de résultat et fusion des données de l’entreprise, avec réparation des JSON mal formés.', 'Balance sheet / income statement split and merge of company data, with repair of malformed JSON.'],
-            ['Agents analystes', 'Analyst agents', 'Mixtral 8x7B : lecture des états financiers, lecture des ratios, comparaison entreprise / secteur en deux temps (faits puis interprétation), synthèse en trois temps (extraction, interprétation, recommandations).', 'Mixtral 8x7B: reading of the financial statements, reading of the ratios, company / sector comparison in two passes (facts, then interpretation), synthesis in three passes (extraction, interpretation, recommendations).'],
-            ['Rapport', 'Report', 'Assemblage des analyses en un document final, avec nettoyage du texte et journalisation.', 'Assembly of the analyses into a final document, with text clean-up and logging.']
+            ['Coordinateur', 'Coordinator', 'Décide quels agents lancer selon ce qui a été lu, s’arrête si rien n’est exploitable, relance un appel en échec et reprend une analyse interrompue.', 'Decides which agents to run based on what was read, stops if nothing is usable, retries a failed call and resumes an interrupted analysis.'],
+            ['Lecture', 'Reading', 'PDF texte : le code lit les montants d’après leur position sur la page. Page scannée : un agent OCR (glm-ocr) transcrit des blocs découpés par le code.', 'Digital PDF: code reads the amounts from their position on the page. Scanned page: an OCR agent (glm-ocr) transcribes blocks cut out by code.'],
+            ['Contrôles', 'Checks', 'Équilibre du bilan, résultat du compte de résultat contre celui du bilan, totaux du document contre la somme des lignes.', 'Balance sheet equality, income statement result against the balance sheet, document totals against the sum of lines.'],
+            ['Calculs', 'Calculations', 'Soldes intermédiaires de gestion, équilibres financiers et 20 ratios, en N et N-1, avec leurs évolutions.', 'Intermediate operating balances, financial structure aggregates and 20 ratios for N and N-1, with their changes.'],
+            ['Agents rédacteurs', 'Writing agents', 'Activité, structure financière, secteur (si des repères sont fournis), puis diagnostic et recommandations. Modèle Qwen 2.5 7B.', 'Activity, financial structure, sector (when benchmarks are provided), then diagnosis and recommendations. Qwen 2.5 7B model.'],
+            ['Vérification', 'Verification', 'Les montants et pourcentages cités sont comparés aux données ; en cas d’écart, l’agent réécrit, et ce qui reste douteux est signalé dans le rapport.', 'Quoted amounts and percentages are compared with the data; on a mismatch the agent rewrites, and anything still doubtful is flagged in the report.']
           ])
         ]
       },
       {
         id: 'choix', label: L('Choix de conception', 'Design Choices'), blocks: [
           UL([
-            ['<b>Plusieurs agents spécialisés</b> plutôt qu’un seul agent : chaque module se teste, se corrige et change de modèle indépendamment.', '<b>Several specialised agents</b> rather than one: each module can be tested, fixed and moved to another model on its own.'],
-            ['<b>Contre les hallucinations</b> : extraction découpée en étapes, consignes strictes (pas de ratios, pas de conseils au stade du diagnostic), audit du JSON et calculs hors du modèle.', '<b>Against hallucinations</b>: extraction split into steps, strict instructions (no ratios, no advice at the diagnosis stage), JSON audit and calculations kept outside the model.'],
-            ['<b>Confidentialité</b> : exécution locale via Ollama, dans une logique RGPD.', '<b>Confidentiality</b>: local execution through Ollama, in line with GDPR.'],
-            ['<b>Cadrage produit</b> : une feuille de route couvre l’architecture, le MVP, le modèle économique, les coûts et les risques.', '<b>Product framing</b>: a roadmap covers architecture, MVP, business model, costs and risks.']
+            ['<b>Le modèle ne calcule pas</b> : montants, ratios, sens des évolutions et position face au secteur viennent du code.', '<b>The model does not compute</b>: amounts, ratios, direction of changes and position against the sector come from code.'],
+            ['<b>Un modèle par métier</b> : un petit modèle spécialisé transcrit les scans, un modèle généraliste classe les libellés inconnus et rédige.', '<b>One model per job</b>: a small specialised model transcribes scans, a general one classifies unknown labels and writes.'],
+            ['<b>Confidentialité</b> : exécution locale via Ollama, sur une carte graphique de 6 Go.', '<b>Confidentiality</b>: local execution through Ollama, on a 6 GB graphics card.'],
+            ['<b>Traçabilité</b> : chaque étape est sauvegardée et journalisée, et le rapport dit ce qui a été fait ou non.', '<b>Traceability</b>: each step is saved and logged, and the report states what was and was not done.']
           ])
         ]
       },
       {
         id: 'limites', label: L('Périmètre & suite', 'Scope & Next Steps'), blocks: [
-          NOTE('Un prototype, pas un produit', 'A prototype, not a product',
-            'La chaîne a fonctionné de bout en bout sur des comptes de test, mais les modules se lancent encore un par un : l’agent coordinateur prévu dans la feuille de route reste à construire. La fiabilité dépend de la qualité des PDF et des modèles locaux ; un rapport doit être relu par un analyste.',
-            'The chain ran end to end on test accounts, but the modules are still launched one by one: the coordinator agent planned in the roadmap has yet to be built. Reliability depends on PDF quality and on the local models; a report must be reviewed by an analyst.'),
+          NOTE('Un prototype testé, pas un produit', 'A tested prototype, not a product',
+            'La chaîne fonctionne de bout en bout sur des documents d’exemple et des scans simulés ; elle n’a pas encore été éprouvée sur de vraies liasses fiscales ni sur des photos. Le modèle vérifie mal ses raisonnements : un rapport doit être relu par un analyste.',
+            'The chain runs end to end on sample documents and simulated scans; it has not yet been tested on real tax filings or photographs. The model’s reasoning can be weak: a report must be reviewed by an analyst.'),
           UL([
-            ['Suite envisagée : orchestration automatique, lecture de documents scannés (OCR), jeu de tests pour mesurer le taux d’erreur d’extraction.', 'Next steps: automatic orchestration, scanned-document reading (OCR), a test set to measure the extraction error rate.']
+            ['Suite envisagée : mesurer le taux d’erreur sur de vraies liasses, puis évaluer la qualité des commentaires.', 'Next steps: measure the error rate on real filings, then assess the quality of the commentary.']
           ])
         ]
       }
