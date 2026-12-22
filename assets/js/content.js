@@ -254,12 +254,12 @@ const PROFIL = [
     title: L('Entrepreneuriat & produit', 'Entrepreneurship & Product'),
     html: L(
       `<ul>
-        <li>AFIA : écosystème d’agents IA d’analyse financière pour TPE/PME</li>
+        <li>AFIA : agents IA locaux d’analyse financière pour TPE/PME</li>
         <li>Radar Meublé : micro-SaaS de conformité, 34 969 communes</li>
         <li>Garmin Coach : application web et applications pour montre connectée</li>
       </ul>`,
       `<ul>
-        <li>AFIA: AI-agent ecosystem for SME financial analysis</li>
+        <li>AFIA: local AI agents for SME financial analysis</li>
         <li>Radar Meublé: compliance micro-SaaS, 34,969 municipalities</li>
         <li>Garmin Coach: web app and smartwatch apps</li>
       </ul>`
@@ -392,54 +392,57 @@ const PROJECTS = [
   {
     id: 'afia-agents-ia',
     cats: ['ia', 'quant'],
-    year: L('2025 – 2026', '2025 – 2026'),
-    status: L('Thèse · 19/20', 'Thesis · 19/20'),
+    year: L('2024 – 2026', '2024 – 2026'),
+    status: L('Terminé · déc. 2026', 'Completed · Dec 2026'),
     title: L('AFIA : agents IA d’analyse financière pour TPE/PME', 'AFIA: AI Agents for SME Financial Analysis'),
-    tagline: L('D’un bilan en PDF, texte ou scanné, à un rapport d’analyse rédigé, avec des modèles qui tournent en local.', 'From a PDF balance sheet, digital or scanned, to a written analysis report, with models running locally.'),
+    tagline: L('D’un bilan en PDF, liasse fiscale ou scan compris, à un diagnostic expliqué, entièrement en local.', 'From a PDF balance sheet, tax forms and scans included, to an explained diagnosis, fully local.'),
     points: [
-      L('Un agent coordinateur enchaîne lecture, OCR, contrôles, calculs et agents rédacteurs', 'A coordinator agent chains reading, OCR, checks, computations and writing agents'),
-      L('Ratios calculés par le code ; chaque chiffre cité par le modèle est vérifié', 'Ratios computed by code; every figure quoted by the model is checked'),
-      L('PDF scannés lus par un modèle OCR local', 'Scanned PDFs read by a local OCR model')
+      L('Causes des évolutions calculées à l’euro près, actions à mener par priorité', 'Causes of changes computed to the euro, actions ranked by priority'),
+      L('Liasse fiscale 2050 à 2053 lue case par case, scans lus par un modèle OCR local', 'French tax forms 2050-2053 read box by box, scans read by a local OCR model'),
+      L('Rapport PDF avec graphiques et interface web qui reste sur la machine', 'PDF report with charts and a web interface that stays on the machine')
     ],
-    tags: ['Python', 'Ollama', 'Qwen 2.5', 'GLM-OCR', 'Streamlit', L('RGPD', 'GDPR')],
-    links: [{ kind: 'github', href: GITHUB + '/AFIA', label: L('Code sur GitHub', 'Code on GitHub') }],
+    tags: ['Python', 'Ollama', 'Qwen 2.5', 'GLM-OCR', 'PyMuPDF', 'Streamlit', L('RGPD', 'GDPR')],
+    links: [
+      { kind: 'github', href: GITHUB + '/AFIA', label: L('Code sur GitHub', 'Code on GitHub') },
+      { kind: 'doc', href: GITHUB + '/AFIA/blob/main/exemples/rapport_exemple.pdf', label: L('Exemple de rapport (PDF)', 'Sample report (PDF, in French)') }
+    ],
     tabs: [
       {
         id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
-          P('Les petites entreprises ont rarement les moyens de s’offrir une analyse financière. AFIA prend le bilan et le compte de résultat en PDF et produit un rapport : contrôles de cohérence, soldes, ratios, comparaison au secteur, diagnostic et recommandations. Les modèles tournent sur la machine, sans envoi des documents à un service externe. Une première version a fait l’objet de ma thèse (été 2025) ; je l’ai réécrite en décembre 2026.',
-            'Small companies can rarely afford a financial analysis. AFIA takes the balance sheet and income statement as PDF and produces a report: consistency checks, intermediate balances, ratios, sector comparison, diagnosis and recommendations. The models run on the machine, with no document sent to an external service. A first version was the subject of my thesis (summer 2025); I rewrote it in December 2026.'),
-          MET([['19/20', 'note de la thèse (1re version)', 'thesis grade (first version)'], ['20', 'ratios calculés par le code', 'ratios computed by code'], ['2', 'modèles locaux : rédaction et OCR', 'local models: writing and OCR'], ['12', 'tests automatisés', 'automated tests']])
+          P('Les petites entreprises ont rarement les moyens de s’offrir une analyse financière. AFIA prend le bilan et le compte de résultat en PDF et produit un rapport : la situation, ce qui explique les évolutions du résultat et de la trésorerie, les points de vigilance et les actions à mener. Les documents ne quittent pas la machine. Je l’ai commencé il y a deux ans pour le plaisir (une première version a fait l’objet de ma thèse) et terminé en accéléré en décembre 2026.',
+            'Small companies can rarely afford a financial analysis. AFIA takes the balance sheet and income statement as PDF and produces a report: the situation, what explains the changes in profit and cash, the warning signs and the actions to take. The documents never leave the machine. I started it two years ago for fun (a first version was the subject of my thesis) and finished it in a sprint in December 2026.'),
+          MET([['19/20', 'note de la thèse (1re version)', 'thesis grade (first version)'], ['20', 'ratios calculés par le code', 'ratios computed by code'], ['2', 'modèles locaux : texte et OCR', 'local models: text and OCR'], ['21', 'tests, sous Linux et Windows', 'tests, on Linux and Windows']])
         ]
       },
       {
         id: 'architecture', label: L('Architecture', 'Architecture'), blocks: [
           FLOW([
             ['Coordinateur', 'Coordinator', 'Décide quels agents lancer selon ce qui a été lu, s’arrête si rien n’est exploitable, relance un appel en échec et reprend une analyse interrompue.', 'Decides which agents to run based on what was read, stops if nothing is usable, retries a failed call and resumes an interrupted analysis.'],
-            ['Lecture', 'Reading', 'PDF texte : le code lit les montants d’après leur position sur la page. Page scannée : un agent OCR (glm-ocr) transcrit des blocs découpés par le code.', 'Digital PDF: code reads the amounts from their position on the page. Scanned page: an OCR agent (glm-ocr) transcribes blocks cut out by code.'],
+            ['Lecture', 'Reading', 'Liasse fiscale : montants repérés par les codes des cases. Autres bilans : par leur position sur la page. Page scannée : un agent OCR (glm-ocr) la transcrit.', 'French tax forms: amounts located by box codes. Other statements: by their position on the page. Scanned page: an OCR agent (glm-ocr) transcribes it.'],
             ['Contrôles', 'Checks', 'Équilibre du bilan, résultat du compte de résultat contre celui du bilan, totaux du document contre la somme des lignes.', 'Balance sheet equality, income statement result against the balance sheet, document totals against the sum of lines.'],
-            ['Calculs', 'Calculations', 'Soldes intermédiaires de gestion, équilibres financiers et 20 ratios, en N et N-1, avec leurs évolutions.', 'Intermediate operating balances, financial structure aggregates and 20 ratios for N and N-1, with their changes.'],
-            ['Agents rédacteurs', 'Writing agents', 'Activité, structure financière, secteur (si des repères sont fournis), puis diagnostic et recommandations. Modèle Qwen 2.5 7B.', 'Activity, financial structure, sector (when benchmarks are provided), then diagnosis and recommendations. Qwen 2.5 7B model.'],
-            ['Vérification', 'Verification', 'Les montants et pourcentages cités sont comparés aux données ; en cas d’écart, l’agent réécrit, et ce qui reste douteux est signalé dans le rapport.', 'Quoted amounts and percentages are compared with the data; on a mismatch the agent rewrites, and anything still doubtful is flagged in the report.']
+            ['Calculs', 'Calculations', 'Soldes intermédiaires de gestion, équilibres financiers et 20 ratios, en N et N-1.', 'Intermediate operating balances, financial structure aggregates and 20 ratios for N and N-1.'],
+            ['Diagnostic', 'Diagnosis', 'Des règles écrites décomposent les variations du résultat, du besoin en fonds de roulement et de la trésorerie, puis classent points forts, vigilances et actions.', 'Written rules break down the changes in profit, working capital requirement and cash, then rank strengths, warnings and actions.'],
+            ['Rédaction vérifiée', 'Checked writing', 'Le modèle (Qwen 2.5 7B) résume et commente le secteur. Un texte avec un chiffre absent, un sens inversé ou un conseil ajouté est refusé.', 'The model (Qwen 2.5 7B) summarises and comments on the sector. Text with a missing figure, a reversed direction or added advice is rejected.']
           ])
         ]
       },
       {
         id: 'choix', label: L('Choix de conception', 'Design Choices'), blocks: [
           UL([
-            ['<b>Le modèle ne calcule pas</b> : montants, ratios, sens des évolutions et position face au secteur viennent du code.', '<b>The model does not compute</b>: amounts, ratios, direction of changes and position against the sector come from code.'],
-            ['<b>Un modèle par métier</b> : un petit modèle spécialisé transcrit les scans, un modèle généraliste classe les libellés inconnus et rédige.', '<b>One model per job</b>: a small specialised model transcribes scans, a general one classifies unknown labels and writes.'],
-            ['<b>Confidentialité</b> : exécution locale via Ollama, sur une carte graphique de 6 Go.', '<b>Confidentiality</b>: local execution through Ollama, on a 6 GB graphics card.'],
+            ['<b>Le code explique, le modèle résume</b> : lors des essais, le petit modèle inversait des causes. Les explications chiffrées lui ont été retirées.', '<b>Code explains, the model summarises</b>: in testing, the small model reversed causes. Figure-based explanations were taken away from it.'],
+            ['<b>Un modèle par métier</b> : un modèle spécialisé transcrit les scans, un modèle généraliste classe les libellés inconnus et résume.', '<b>One model per job</b>: a specialised model transcribes scans, a general one classifies unknown labels and summarises.'],
+            ['<b>Confidentialité</b> : exécution locale via Ollama sur une carte graphique de 6 Go, interface accessible depuis la seule machine.', '<b>Confidentiality</b>: local execution through Ollama on a 6 GB graphics card, interface reachable from that machine only.'],
             ['<b>Traçabilité</b> : chaque étape est sauvegardée et journalisée, et le rapport dit ce qui a été fait ou non.', '<b>Traceability</b>: each step is saved and logged, and the report states what was and was not done.']
           ])
         ]
       },
       {
         id: 'limites', label: L('Périmètre & suite', 'Scope & Next Steps'), blocks: [
-          NOTE('Un prototype testé, pas un produit', 'A tested prototype, not a product',
-            'La chaîne fonctionne de bout en bout sur des documents d’exemple et des scans simulés ; elle n’a pas encore été éprouvée sur de vraies liasses fiscales ni sur des photos. Le modèle vérifie mal ses raisonnements : un rapport doit être relu par un analyste.',
-            'The chain runs end to end on sample documents and simulated scans; it has not yet been tested on real tax filings or photographs. The model’s reasoning can be weak: a report must be reviewed by an analyst.'),
+          NOTE('Un produit terminé, pas encore utilisé en réel', 'A finished product, not yet used for real',
+            'La chaîne fonctionne de bout en bout sur des documents d’exemple, le formulaire officiel de liasse rempli de montants fictifs et des scans simulés. Elle n’a encore servi sur aucun dossier réel.',
+            'The chain runs end to end on sample documents, the official tax form filled with made-up amounts and simulated scans. It has not yet been used on any real case.'),
           UL([
-            ['Suite envisagée : mesurer le taux d’erreur sur de vraies liasses, puis évaluer la qualité des commentaires.', 'Next steps: measure the error rate on real filings, then assess the quality of the commentary.']
+            ['Suite : mesurer le taux d’erreur sur de vraies liasses, lire la liasse simplifiée (2033) et adapter les seuils à chaque secteur.', 'Next: measure the error rate on real filings, read the simplified form (2033) and adapt thresholds to each sector.']
           ])
         ]
       }
