@@ -50,8 +50,8 @@ const UI = {
     tag: L('03 // Laboratoire', '03 // Laboratory'),
     title: L('Un desk de pricing <span class="italic">dans votre navigateur.</span>', 'A pricing desk <span class="italic">in your browser.</span>'),
     intro: L(
-      'Black-Scholes-Merton exact, grecques, stratégies d’options, surface 3D, inversion de volatilité implicite et Monte-Carlo qui converge sous vos yeux. Mêmes formules que mes dépôts Python, réécrites en JavaScript : aucun serveur, tout se calcule ici. Bougez les curseurs, choisissez une structure, faites tourner la surface.',
-      'Exact Black-Scholes-Merton, Greeks, option strategies, a 3D surface, implied-volatility inversion and a Monte-Carlo converging before your eyes. Same formulas as my Python repositories, rewritten in JavaScript: no server, everything is computed right here. Move the sliders, pick a structure, spin the surface.'
+      'Les formules de mes projets Python, réécrites en JavaScript et calculées dans votre navigateur. Bougez les curseurs, choisissez une structure, faites tourner la surface.',
+      'The formulas from my Python projects, rewritten in JavaScript and computed in your browser. Move the sliders, pick a structure, spin the surface.'
     ),
     structure: L('Structure', 'Structure'),
     st: {
@@ -165,17 +165,17 @@ const PROFIL = [
     title: L('Formation académique', 'Academic Background'),
     html: L(
       `<p class="k">Master 272 — Paris Dauphine-PSL</p>
-       <p>Ingénierie économique et financière en Apprentissage. Finance de marché, produits dérivés, informatique pour la finance de marché, modélisation financière (VBA / Python).</p>
+       <p>Ingénierie économique et financière, en apprentissage.</p>
        <p class="k">Technical University of Crete — Erasmus+</p>
-       <p>Production Engineering &amp; Management · 63 ECTS · Mention Excellent, 18,8/20 (S1 : 19,66/20). Major en Ingénierie Financière, Processus Stochastiques et Optimisation Combinatoire (10/10).</p>
+       <p>Production Engineering &amp; Management · mention Excellent, 18,8/20.</p>
        <p class="k">Université de Limoges</p>
-       <p>Licence d’Économie, Parcours International, mention Très Bien. Major en Mathématiques, Statistiques quantitatives, Macroéconomie ; Finance internationale, Économétrie.</p>`,
+       <p>Licence d’Économie, Parcours International, mention Très Bien.</p>`,
       `<p class="k">Master 272 — Paris Dauphine-PSL</p>
-       <p>Economic &amp; Financial Engineering (Apprenticeship). Capital Markets, Derivatives, Computing for Market Finance, Financial Modelling (VBA / Python).</p>
+       <p>Economic &amp; Financial Engineering, apprenticeship track.</p>
        <p class="k">Technical University of Crete — Erasmus+ Exchange</p>
-       <p>Production Engineering &amp; Management · 63 ECTS · Excellent Distinction, 18.8/20 (S1: 19.66/20). Top grades (10/10) in Financial Engineering, Stochastic Processes and Combinatorial Optimisation.</p>
+       <p>Production Engineering &amp; Management · Excellent Distinction, 18.8/20.</p>
        <p class="k">University of Limoges</p>
-       <p>Bachelor in Economics, International Track, “Très Bien” Distinction. Top grades in Mathematics, Quantitative Statistics, Macroeconomics; International Finance, Econometrics.</p>`
+       <p>Bachelor in Economics, International Track, “Très Bien” Distinction.</p>`
     )
   },
   {
@@ -191,8 +191,8 @@ const PROFIL = [
       {
         title: L('Sport & discipline', 'Sport & Discipline'),
         html: L(
-          `<ul><li>Escrime : 11 ans de compétition (niveau national), arbitre régional</li><li>Force &amp; endurance : callisthénie (full planche, OAHS), 1h30 d’entraînement par jour depuis 3 ans ; marathon</li></ul>`,
-          `<ul><li>Fencing: 11 years of competition (national level), Regional Referee</li><li>Strength &amp; endurance: calisthenics (full planche, OAHS), 1.5 hours of daily training for 3 years; marathon</li></ul>`
+          `<ul><li>Escrime : 11 ans de compétition (niveau national), arbitre régional</li><li>Force &amp; endurance : callisthénie (full planche, équilibre sur un bras), 1h30 d’entraînement par jour depuis 3 ans ; marathon</li></ul>`,
+          `<ul><li>Fencing: 11 years of competition (national level), Regional Referee</li><li>Strength &amp; endurance: calisthenics (full planche, one-arm handstand), 1.5 hours of daily training for 3 years; marathon</li></ul>`
         )
       }
     ]
@@ -350,7 +350,7 @@ const EDUCATION = [
     bullets: L(
       [
         '63 ECTS, mention Excellent, 18,8/20 (S1 : 19,66/20).',
-        'Major en Ingénierie Financière, Processus Stochastiques, Optimisation Combinatoire (10/10) ; Théorie des jeux et Analyse d’investissement (9,5/10).'
+        '10/10 en Ingénierie Financière, Processus Stochastiques et Optimisation Combinatoire ; 9,5/10 en Théorie des jeux et Analyse d’investissement.'
       ],
       [
         '63 ECTS, Excellent Distinction, 18.8/20 (S1: 19.66/20).',
@@ -457,7 +457,7 @@ const PROJECTS = [
     tagline: L('Inverser Black-Scholes par machine learning, puis expliquer chaque modèle.', 'Inverting Black-Scholes with machine learning, then explaining every model.'),
     points: [
       L('Trois modèles comparés, entraînés sur 100 000 options simulées', 'Three models compared, trained on 100,000 simulated options'),
-      L('MLP PyTorch : R² de 0,970 et 1,47 point de volatilité d’erreur moyenne', 'PyTorch MLP: R² of 0.970 and a mean error of 1.47 volatility points'),
+      L('MLP PyTorch : R² de 0,970 et 1,46 point de volatilité d’erreur moyenne', 'PyTorch MLP: R² of 0.970 and a mean error of 1.46 volatility points'),
       L('Grecques, surfaces 3D et explicabilité SHAP dans une application en ligne', 'Greeks, 3D surfaces and SHAP explainability in a live app')
     ],
     tags: ['Python', 'PyTorch', 'XGBoost', 'SHAP', 'Streamlit'],
@@ -470,7 +470,7 @@ const PROJECTS = [
         id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
           P('Une application Streamlit qui compare trois modèles pour retrouver la volatilité implicite d’un call européen à partir de son prix. Les modèles sont entraînés sur 100 000 options simulées. Au-delà du score, l’application explique et visualise : grecques, surfaces 3D, zones où chaque modèle domine, explicabilité SHAP.',
             'A Streamlit application comparing three models that recover the implied volatility of a European call from its price. The models are trained on 100,000 simulated options. Beyond the score, the app explains and visualises: Greeks, 3D surfaces, regions where each model dominates, SHAP explainability.'),
-          MET([[L('0,970', '0.970'), 'R² du MLP PyTorch (test)', 'R² of the PyTorch MLP (test)'], [L('1,47 pt', '1.47 pt'), 'erreur moyenne en points de vol.', 'mean error in vol points'], [L('100 000', '100,000'), 'options simulées', 'simulated options'], ['5', 'onglets d’analyse', 'analysis tabs']])
+          MET([[L('0,970', '0.970'), 'R² du MLP PyTorch (test)', 'R² of the PyTorch MLP (test)'], [L('1,46 pt', '1.46 pt'), 'erreur moyenne en points de vol.', 'mean error in vol points'], [L('100 000', '100,000'), 'options simulées', 'simulated options'], ['5', 'onglets d’analyse', 'analysis tabs']])
         ]
       },
       {
@@ -481,7 +481,7 @@ const PROJECTS = [
             ['<b>Random Forest et XGBoost</b> : GridSearchCV à 5 folds, optimisé sur la MAE.', '<b>Random Forest and XGBoost</b>: 5-fold GridSearchCV, optimised on MAE.'],
             ['<b>MLP PyTorch</b> : 5 → 128 → 128 → 64 → 1, GELU, BatchNorm, AdamW, 100 époques, découpage 80/10/10, standardisation de X et de y.', '<b>PyTorch MLP</b>: 5 → 128 → 128 → 64 → 1, GELU, BatchNorm, AdamW, 100 epochs, 80/10/10 split, X and y standardised.']
           ]),
-          TABLE([L('Modèle', 'Model'), 'R²', L('MAE (pts de vol.)', 'MAE (vol pts)')], [['MLP PyTorch', L('0,970', '0.970'), L('1,47', '1.47')], ['XGBoost', L('0,964', '0.964'), L('1,72', '1.72')], ['Random Forest', L('0,912', '0.912'), L('3,03', '3.03')]])
+          TABLE([L('Modèle', 'Model'), 'R²', L('MAE (pts de vol.)', 'MAE (vol pts)')], [['MLP PyTorch', L('0,970', '0.970'), L('1,46', '1.46')], ['XGBoost', L('0,964', '0.964'), L('1,72', '1.72')], ['Random Forest', L('0,912', '0.912'), L('3,03', '3.03')]])
         ]
       },
       {
@@ -503,86 +503,6 @@ const PROJECTS = [
             ['Prochaine étape : données de marché réelles (options sur indice, options crypto) et comparaison à un calibrage paramétrique de la surface.', 'Next step: real market data (index options, crypto options) and comparison with a parametric surface calibration.'],
             ['Compétences démontrées : pricing, grecques, ML appliqué (arbres, boosting, deep learning), validation, optimisation d’hyperparamètres, explicabilité, mise en production.', 'Skills shown: pricing, Greeks, applied ML (trees, boosting, deep learning), validation, hyperparameter tuning, explainability, deployment.']
           ])
-        ]
-      }
-    ]
-  },
-  {
-    id: 'arbitrage-funding-rate',
-    cats: ['quant'],
-    year: L('Été 2025', 'Summer 2025'),
-    status: L('Prototype · bac à sable', 'Prototype · Sandbox'),
-    title: L('Moteur d’arbitrage de funding rate (spot / perpétuels)', 'Funding-Rate Arbitrage Engine (Spot / Perpetuals)'),
-    tagline: L('Capter le taux de financement en restant couvert : long spot, short perpétuel.', 'Harvesting the funding rate while staying hedged: long spot, short perpetual.'),
-    points: [
-      L('Scan asynchrone de 4 plateformes d’échange via ccxt', 'Asynchronous scan of 4 exchanges through ccxt'),
-      L('Score de risque sur 100 (spread, capitalisation, volume, échéance) et profit net de frais', 'Risk score out of 100 (spread, market cap, volume, timing) and profit net of fees'),
-      L('Sorties automatiques, tableau de bord et alertes', 'Automated exits, dashboard and alerts')
-    ],
-    tags: ['Python', 'asyncio', 'ccxt', 'Dash'],
-    links: [],
-    tabs: [
-      {
-        id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
-          P('Sur les contrats perpétuels, un taux de financement est échangé toutes les 8 heures entre acheteurs et vendeurs. Quand il est positif, acheter l’actif au comptant et vendre le perpétuel permet de l’encaisser sans parier sur la direction du prix. Ce moteur cherche ces situations, les note, ouvre les deux jambes et les surveille.',
-            'On perpetual contracts, a funding rate is exchanged every 8 hours between buyers and sellers. When it is positive, buying the asset spot and selling the perpetual collects it without betting on the price direction. This engine looks for these situations, scores them, opens both legs and monitors them.'),
-          MET([['4', 'plateformes d’échange', 'exchanges'], ['8', 'modules', 'modules'], [L('≈ 2 700', '≈ 2,700'), 'lignes de Python', 'lines of Python']])
-        ]
-      },
-      {
-        id: 'architecture', label: L('Architecture', 'Architecture'), blocks: [
-          FLOW([
-            ['Collecte', 'Data', 'Prix spot, taux de financement, volumes et capitalisations sur Binance, Bybit, KuCoin et OKX.', 'Spot prices, funding rates, volumes and market caps from Binance, Bybit, KuCoin and OKX.'],
-            ['Filtrage', 'Filtering', 'Capitalisation et volume minimaux, spread plafonné, taux de financement au-dessus d’un seuil avec marge de sécurité.', 'Minimum market cap and volume, capped spread, funding rate above a threshold with a safety margin.'],
-            ['Évaluation', 'Evaluation', 'Profit journalier estimé net des frais, du spread et du glissement ; score de risque ; vérification de l’exposition déjà engagée.', 'Estimated daily profit net of fees, spread and slippage; risk score; check of the exposure already committed.'],
-            ['Exécution', 'Execution', 'Achat spot et vente du perpétuel, avec annulation de la première jambe si la seconde échoue.', 'Spot purchase and perpetual sale, cancelling the first leg if the second fails.'],
-            ['Suivi', 'Monitoring', 'Sortie sur taux négatif, stop-loss ou durée maximale ; tableau de bord Dash, rapport horaire et alertes (Telegram, Discord, e-mail).', 'Exit on negative rate, stop-loss or maximum holding time; Dash dashboard, hourly report and alerts (Telegram, Discord, e-mail).']
-          ])
-        ]
-      },
-      {
-        id: 'limites', label: L('Périmètre', 'Scope'), blocks: [
-          NOTE('Aucune performance revendiquée', 'No performance claimed',
-            'Prototype de recherche, configuré par défaut sur les environnements de test des plateformes. Les risques réels (liquidation de la jambe short, liquidité, contrepartie) demanderaient un travail supplémentaire avant tout usage en production. Le code n’est pas publié ; je le présente volontiers sur demande.',
-            'Research prototype, set by default to the exchanges’ test environments. Real risks (liquidation of the short leg, liquidity, counterparty) would need further work before any production use. The code is not published; I am happy to walk through it on request.')
-        ]
-      }
-    ]
-  },
-  {
-    id: 'monte-carlo-convergence',
-    cats: ['quant'],
-    year: L('Juillet 2026', 'July 2026'),
-    status: L('En ligne', 'Live'),
-    title: L('Black-Scholes vs Monte-Carlo : simulateur de convergence', 'Black-Scholes vs Monte-Carlo: Convergence Simulator'),
-    tagline: L('Voir la loi des grands nombres à l’œuvre sur le prix d’une option.', 'Watching the law of large numbers at work on an option price.'),
-    points: [
-      L('Prix de calls et de puts par formule fermée et par simulation', 'Call and put prices from the closed form and from simulation'),
-      L('Convergence en 1/√N vérifiée, avec intervalle de confiance à 95 %', '1/√N convergence checked, with a 95% confidence interval'),
-      L('Grecques analytiques et volatilité implicite par Newton-Raphson', 'Analytical Greeks and Newton-Raphson implied volatility')
-    ],
-    tags: ['Python', 'NumPy', 'SciPy', 'Streamlit'],
-    links: [
-      { kind: 'live', href: 'https://monte-carlo-convergence-in-option-pricing-4ye4vbfdybdiczskpluh.streamlit.app/', label: L('Application Streamlit', 'Streamlit App') },
-      { kind: 'github', href: GITHUB + '/Monte-Carlo-Convergence-in-Option-Pricing', label: L('Code sur GitHub', 'Code on GitHub') }
-    ],
-    tabs: [
-      {
-        id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
-          P('Application interactive qui calcule le prix de calls et de puts européens de deux façons (la formule fermée de Black-Scholes-Merton et une simulation Monte-Carlo) pour étudier empiriquement la vitesse de convergence, les trajectoires du sous-jacent et les sensibilités.',
-            'Interactive application that prices European calls and puts in two ways (the Black-Scholes-Merton closed form and a Monte-Carlo simulation) to study convergence speed, underlying paths and sensitivities empirically.'),
-          MET([['1/√N', 'vitesse de convergence vérifiée', 'convergence rate verified'], [L('95 %', '95%'), 'intervalle de confiance affiché', 'confidence interval shown'], ['5', 'grecques calculées', 'Greeks computed']])
-        ]
-      },
-      {
-        id: 'technique', label: L('Technique', 'Method'), blocks: [
-          UL([
-            ['Trajectoires de mouvement brownien géométrique : S<sub>T</sub> = S₀·exp((r − σ²/2)T + σ√T·Z).', 'Geometric Brownian motion paths: S<sub>T</sub> = S₀·exp((r − σ²/2)T + σ√T·Z).'],
-            ['Estimateur actualisé, erreur standard σ̂/√N et intervalle de confiance à 95 %.', 'Discounted estimator, standard error σ̂/√N and 95% confidence interval.'],
-            ['Grecques analytiques : Δ, Γ, véga, thêta, rho pour calls et puts.', 'Analytical Greeks: Δ, Γ, vega, theta, rho for calls and puts.'],
-            ['Volatilité implicite par Newton-Raphson : σₙ₊₁ = σₙ − (C(σₙ) − C<sub>marché</sub>) / véga, avec garde-fous sur véga nul et σ ≤ 0.', 'Implied volatility via Newton-Raphson: σₙ₊₁ = σₙ − (C(σₙ) − C<sub>market</sub>) / vega, with guards for zero vega and σ ≤ 0.']
-          ]),
-          P('Le desk de pricing de la section « Lab » de ce site reprend ces mêmes formules en JavaScript.', 'The pricing desk in this site’s “Lab” section reuses the same formulas in JavaScript.')
         ]
       }
     ]
@@ -631,6 +551,86 @@ const PROJECTS = [
           NOTE('Classeurs non publiés', 'Workbooks not published',
             'Ils contiennent une allocation personnelle et un cas anonymisé. Les rendements sont des hypothèses (gaussiennes pour le risque, par scénario pour le private equity) : les modèles servent à comparer et à mesurer des sensibilités, pas à prédire.',
             'They hold a personal allocation and an anonymised case. Returns are assumptions (Gaussian for risk, scenario-based for private equity): the models are for comparing and measuring sensitivities, not for forecasting.')
+        ]
+      }
+    ]
+  },
+  {
+    id: 'monte-carlo-convergence',
+    cats: ['quant'],
+    year: L('Juillet 2026', 'July 2026'),
+    status: L('En ligne', 'Live'),
+    title: L('Black-Scholes vs Monte-Carlo : simulateur de convergence', 'Black-Scholes vs Monte-Carlo: Convergence Simulator'),
+    tagline: L('Voir la loi des grands nombres à l’œuvre sur le prix d’une option.', 'Watching the law of large numbers at work on an option price.'),
+    points: [
+      L('Prix de calls et de puts par formule fermée et par simulation', 'Call and put prices from the closed form and from simulation'),
+      L('Convergence en 1/√N vérifiée, avec intervalle de confiance à 95 %', '1/√N convergence checked, with a 95% confidence interval'),
+      L('Grecques analytiques et volatilité implicite par Newton-Raphson', 'Analytical Greeks and Newton-Raphson implied volatility')
+    ],
+    tags: ['Python', 'NumPy', 'SciPy', 'Streamlit'],
+    links: [
+      { kind: 'live', href: 'https://monte-carlo-convergence-in-option-pricing-4ye4vbfdybdiczskpluh.streamlit.app/', label: L('Application Streamlit', 'Streamlit App') },
+      { kind: 'github', href: GITHUB + '/Monte-Carlo-Convergence-in-Option-Pricing', label: L('Code sur GitHub', 'Code on GitHub') }
+    ],
+    tabs: [
+      {
+        id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
+          P('Application interactive qui calcule le prix de calls et de puts européens de deux façons (la formule fermée de Black-Scholes-Merton et une simulation Monte-Carlo) pour étudier empiriquement la vitesse de convergence, les trajectoires du sous-jacent et les sensibilités.',
+            'Interactive application that prices European calls and puts in two ways (the Black-Scholes-Merton closed form and a Monte-Carlo simulation) to study convergence speed, underlying paths and sensitivities empirically.'),
+          MET([['1/√N', 'vitesse de convergence vérifiée', 'convergence rate verified'], [L('95 %', '95%'), 'intervalle de confiance affiché', 'confidence interval shown'], ['5', 'grecques calculées', 'Greeks computed']])
+        ]
+      },
+      {
+        id: 'technique', label: L('Technique', 'Method'), blocks: [
+          UL([
+            ['Trajectoires de mouvement brownien géométrique : S<sub>T</sub> = S₀·exp((r − σ²/2)T + σ√T·Z).', 'Geometric Brownian motion paths: S<sub>T</sub> = S₀·exp((r − σ²/2)T + σ√T·Z).'],
+            ['Estimateur actualisé, erreur standard σ̂/√N et intervalle de confiance à 95 %.', 'Discounted estimator, standard error σ̂/√N and 95% confidence interval.'],
+            ['Grecques analytiques : Δ, Γ, véga, thêta, rho pour calls et puts.', 'Analytical Greeks: Δ, Γ, vega, theta, rho for calls and puts.'],
+            ['Volatilité implicite par Newton-Raphson : σₙ₊₁ = σₙ − (C(σₙ) − C<sub>marché</sub>) / véga, avec garde-fous sur véga nul et σ ≤ 0.', 'Implied volatility via Newton-Raphson: σₙ₊₁ = σₙ − (C(σₙ) − C<sub>market</sub>) / vega, with guards for zero vega and σ ≤ 0.']
+          ]),
+          P('Le desk de pricing de la section « Lab » de ce site reprend ces mêmes formules en JavaScript.', 'The pricing desk in this site’s “Lab” section reuses the same formulas in JavaScript.')
+        ]
+      }
+    ]
+  },
+  {
+    id: 'arbitrage-funding-rate',
+    cats: ['quant'],
+    year: L('Été 2025', 'Summer 2025'),
+    status: L('Prototype · bac à sable', 'Prototype · Sandbox'),
+    title: L('Moteur d’arbitrage de funding rate (spot / perpétuels)', 'Funding-Rate Arbitrage Engine (Spot / Perpetuals)'),
+    tagline: L('Capter le taux de financement en restant couvert : long spot, short perpétuel.', 'Harvesting the funding rate while staying hedged: long spot, short perpetual.'),
+    points: [
+      L('Scan asynchrone de 4 plateformes d’échange via ccxt', 'Asynchronous scan of 4 exchanges through ccxt'),
+      L('Score de risque sur 100 (spread, capitalisation, volume, échéance) et profit net de frais', 'Risk score out of 100 (spread, market cap, volume, timing) and profit net of fees'),
+      L('Sorties automatiques, tableau de bord et alertes', 'Automated exits, dashboard and alerts')
+    ],
+    tags: ['Python', 'asyncio', 'ccxt', 'Dash'],
+    links: [],
+    tabs: [
+      {
+        id: 'apercu', label: L('Aperçu', 'Overview'), blocks: [
+          P('Sur les contrats perpétuels, un taux de financement est échangé toutes les 8 heures entre acheteurs et vendeurs. Quand il est positif, acheter l’actif au comptant et vendre le perpétuel permet de l’encaisser sans parier sur la direction du prix. Ce moteur cherche ces situations, les note, ouvre les deux jambes et les surveille.',
+            'On perpetual contracts, a funding rate is exchanged every 8 hours between buyers and sellers. When it is positive, buying the asset spot and selling the perpetual collects it without betting on the price direction. This engine looks for these situations, scores them, opens both legs and monitors them.'),
+          MET([['4', 'plateformes d’échange', 'exchanges'], ['8', 'modules', 'modules'], [L('≈ 2 700', '≈ 2,700'), 'lignes de Python', 'lines of Python']])
+        ]
+      },
+      {
+        id: 'architecture', label: L('Architecture', 'Architecture'), blocks: [
+          FLOW([
+            ['Collecte', 'Data', 'Prix spot, taux de financement, volumes et capitalisations sur Binance, Bybit, KuCoin et OKX.', 'Spot prices, funding rates, volumes and market caps from Binance, Bybit, KuCoin and OKX.'],
+            ['Filtrage', 'Filtering', 'Capitalisation et volume minimaux, spread plafonné, taux de financement au-dessus d’un seuil avec marge de sécurité.', 'Minimum market cap and volume, capped spread, funding rate above a threshold with a safety margin.'],
+            ['Évaluation', 'Evaluation', 'Profit journalier estimé net des frais, du spread et du glissement ; score de risque ; vérification de l’exposition déjà engagée.', 'Estimated daily profit net of fees, spread and slippage; risk score; check of the exposure already committed.'],
+            ['Exécution', 'Execution', 'Achat spot et vente du perpétuel, avec annulation de la première jambe si la seconde échoue.', 'Spot purchase and perpetual sale, cancelling the first leg if the second fails.'],
+            ['Suivi', 'Monitoring', 'Sortie sur taux négatif, stop-loss ou durée maximale ; tableau de bord Dash, rapport horaire et alertes (Telegram, Discord, e-mail).', 'Exit on negative rate, stop-loss or maximum holding time; Dash dashboard, hourly report and alerts (Telegram, Discord, e-mail).']
+          ])
+        ]
+      },
+      {
+        id: 'limites', label: L('Périmètre', 'Scope'), blocks: [
+          NOTE('Aucune performance revendiquée', 'No performance claimed',
+            'Prototype de recherche, configuré par défaut sur les environnements de test des plateformes. Les risques réels (liquidation de la jambe short, liquidité, contrepartie) demanderaient un travail supplémentaire avant tout usage en production. Le code n’est pas publié ; je le présente volontiers sur demande.',
+            'Research prototype, set by default to the exchanges’ test environments. Real risks (liquidation of the short leg, liquidity, counterparty) would need further work before any production use. The code is not published; I am happy to walk through it on request.')
         ]
       }
     ]

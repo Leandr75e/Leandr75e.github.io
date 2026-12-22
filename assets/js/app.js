@@ -24,6 +24,28 @@
 
   const tr = (o) => (o && typeof o === 'object' && 'fr' in o) ? o[state.lang] : o;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- Liens vers les institutions citées ---------- */
+  const DAUPHINE = 'https://dauphine.psl.eu/';
+  const INSTITUTIONS = {
+    'Crédit Agricole CIB': 'https://www.ca-cib.com/',
+    'Master 272': L('https://dauphine.psl.eu/formations/masters/economie-finance/m2-ingenierie-economique-et-financiere',
+      'https://dauphine.psl.eu/en/training/masters-degrees/economics-and-finance/masters-year-2-economic-and-financial-engineering-272'),
+    'Paris Dauphine-PSL': DAUPHINE, 'Paris Dauphine — PSL': DAUPHINE, 'Paris Dauphine': DAUPHINE,
+    'Technical University of Crete': 'https://www.tuc.gr/en',
+    'Université de Limoges': 'https://www.unilim.fr/', 'University of Limoges': 'https://www.unilim.fr/',
+    'MV Partenaires': 'https://mvpartenaires.fr/',
+    'Lycée Sainte-Marthe Saint-Front': 'https://smsf-bergerac.com/',
+    'data.gouv.fr': 'https://www.data.gouv.fr/', 'DGFiP': 'https://www.impots.gouv.fr/',
+    'Binance': 'https://www.binance.com/', 'Bybit': 'https://www.bybit.com/',
+    'KuCoin': 'https://www.kucoin.com/', 'OKX': 'https://www.okx.com/'
+  };
+  const NOMS = new RegExp(Object.keys(INSTITUTIONS).sort((a, b) => b.length - a.length)
+    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  const extLink = (href, inner, cls) => `<a class="${cls || 'ext'}" href="${href}" target="_blank" rel="noopener">${inner}</a>`;
+  /* Ne touche qu'au texte, jamais à l'intérieur des balises. */
+  const linkify = (html) => String(html).split(/(<[^>]+>)/).map((part, i) =>
+    i % 2 ? part : part.replace(NOMS, (n) => extLink(tr(INSTITUTIONS[n]), n))).join('');
   const nfmt = (v, d) => new Intl.NumberFormat(state.lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 
   /* ---------- Lenis (scroll fluide) ---------- */
@@ -62,13 +84,13 @@
 
     const H = UI.hero;
     $('hero-tag').textContent = tr(H.tag);
-    $('hero-role').innerHTML = tr(H.role);
+    $('hero-role').innerHTML = linkify(tr(H.role));
     $('hero-intro').textContent = tr(H.intro);
     $('cta1').textContent = tr(H.cta1);
     $('cta2').textContent = tr(H.cta2);
     $('hero-hint').textContent = tr(H.hint);
     $('scroll-label').textContent = tr(H.scroll);
-    $('hero-stats').innerHTML = H.stats.map((s) => `<div class="stat-item draggable"><div class="stat-text"><h3>${esc(tr(s.h))}</h3><p>${esc(tr(s.p))}</p></div>${s.logo ? logoChip(s.logo) : ''}</div>`).join('');
+    $('hero-stats').innerHTML = H.stats.map((s) => `<div class="stat-item draggable"><div class="stat-text"><h3>${esc(tr(s.h))}</h3><p>${linkify(esc(tr(s.p)))}</p></div>${s.logo ? logoChip(s.logo) : ''}</div>`).join('');
 
     $('profil-tag').textContent = tr(UI.profil.tag);
     $('profil-title').innerHTML = tr(UI.profil.title);
@@ -81,7 +103,7 @@
     const C = UI.contact;
     $('contact-tag').textContent = tr(C.tag);
     $('contact-title').innerHTML = tr(C.title);
-    $('contact-text').textContent = tr(C.text);
+    $('contact-text').innerHTML = linkify(esc(tr(C.text)));
     $('f-name-l').textContent = tr(C.form.name);
     $('f-email-l').textContent = tr(C.form.email);
     $('f-msg-l').textContent = tr(C.form.msg);
@@ -113,19 +135,20 @@
 
   /* Logos des établissements (puce blanche : lisible en clair comme en sombre) */
   const LOGOS = {
-    dauphine: { src: 'assets/img/logos/dauphine.svg', alt: 'Université Paris Dauphine - PSL', cls: 'wide' },
-    tuc: { src: 'assets/img/logos/tuc.png', alt: 'Technical University of Crete', cls: 'tall' },
-    limoges: { src: 'assets/img/logos/limoges.png', alt: 'Université de Limoges', cls: 'wide' },
-    cacib: { src: 'assets/img/logos/cacib.svg', alt: 'Crédit Agricole CIB', cls: 'tall' },
-    mvp: { src: 'assets/img/logos/mvp.png', alt: 'MV Partenaires', cls: 'tall' }
+    dauphine: { src: 'assets/img/logos/dauphine.svg', alt: 'Université Paris Dauphine - PSL', cls: 'wide', url: DAUPHINE },
+    tuc: { src: 'assets/img/logos/tuc.png', alt: 'Technical University of Crete', cls: 'tall', url: INSTITUTIONS['Technical University of Crete'] },
+    limoges: { src: 'assets/img/logos/limoges.png', alt: 'Université de Limoges', cls: 'wide', url: INSTITUTIONS['Université de Limoges'] },
+    cacib: { src: 'assets/img/logos/cacib.svg', alt: 'Crédit Agricole CIB', cls: 'tall', url: INSTITUTIONS['Crédit Agricole CIB'] },
+    mvp: { src: 'assets/img/logos/mvp.png', alt: 'MV Partenaires', cls: 'tall', url: INSTITUTIONS['MV Partenaires'] }
   };
   function logoChip(k) {
     const l = LOGOS[k]; if (!l) return '';
-    return `<span class="logo-chip ${l.cls}"><img src="${l.src}" alt="${esc(l.alt)}" decoding="async"></span>`;
+    const img = `<img src="${l.src}" alt="${esc(l.alt)}" decoding="async">`;
+    return extLink(l.url, img, `logo-chip ${l.cls}`);
   }
 
   function renderBento() {
-    const card = (c) => `<div class="bento-card draggable"><h3>${esc(tr(c.title))}</h3>${tr(c.html)}</div>`;
+    const card = (c) => `<div class="bento-card draggable"><h3>${esc(tr(c.title))}</h3>${linkify(tr(c.html))}</div>`;
     $('bento').innerHTML = PROFIL.map((b) => {
       if (b.column) return `<div class="bento-column span-${b.span}" data-reveal="${b.reveal}">${b.cards.map(card).join('')}</div>`;
       return `<div class="span-${b.span}" data-reveal="${b.reveal}" style="display:flex">${card(b).replace('class="bento-card', 'style="flex:1" class="bento-card')}</div>`;
@@ -140,8 +163,8 @@
       <div class="timeline-item draggable" data-reveal="up" style="transition-delay:${i * 90}ms">
         <div class="timeline-date">${esc(tr(it.date))}${it.logo ? logoChip(it.logo) : ''}</div>
         <div class="timeline-content">
-          <h3>${esc(tr(it.title))}</h3>
-          <div class="timeline-company">${esc(tr(it.org))}</div>
+          <h3>${linkify(esc(tr(it.title)))}</h3>
+          <div class="timeline-company">${linkify(esc(tr(it.org)))}</div>
           <ul class="timeline-desc">${tr(it.bullets).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
           <div class="tags-wrapper">${it.tags.map((t) => `<div class="tag-item">${esc(tr(t))}</div>`).join('')}</div>
         </div>
@@ -250,7 +273,7 @@
     $('modal-links').innerHTML = p.links.map((l) => `<a class="link-pill ${l.kind === 'live' ? 'live' : ''}" href="${l.href}" target="_blank" rel="noopener">${l.kind === 'github' ? GH_ICON : '↗'} ${esc(tr(l.label))}</a>`).join('');
     $('modal-tabs').innerHTML = p.tabs.map((t) => `<button role="tab" id="tab-${t.id}" aria-selected="${t.id === tab.id}" aria-controls="modal-body" data-tab="${t.id}" tabindex="${t.id === tab.id ? 0 : -1}">${esc(tr(t.label))}</button>`).join('');
     $('modal-body').setAttribute('aria-labelledby', 'tab-' + tab.id);
-    $('modal-body').innerHTML = tab.blocks.map(renderBlock).join('') + `<div class="modal-tech">${p.tags.map((t) => `<span>${esc(tr(t))}</span>`).join('')}</div>`;
+    $('modal-body').innerHTML = linkify(tab.blocks.map(renderBlock).join('')) + `<div class="modal-tech">${p.tags.map((t) => `<span>${esc(tr(t))}</span>`).join('')}</div>`;
     const idx = state.order.indexOf(p.id);
     const prev = PROJECTS.find((x) => x.id === state.order[(idx - 1 + state.order.length) % state.order.length]);
     const next = PROJECTS.find((x) => x.id === state.order[(idx + 1) % state.order.length]);

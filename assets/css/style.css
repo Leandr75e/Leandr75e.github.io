@@ -451,3 +451,8 @@ footer { background: var(--bg-color); }
   .modal-tabs.seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .modal-tabs.seg button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* Liens vers les institutions citées */
+a.ext { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(150, 118, 70, .55); position: relative; z-index: 2; }
+a.ext:hover, a.ext:focus-visible { text-decoration-color: currentColor; }
+a.logo-chip { position: relative; z-index: 2; }
