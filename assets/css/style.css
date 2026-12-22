@@ -303,8 +303,8 @@ footer a:hover { color: var(--accent-text); }
 
 /* ---------- Éléments déplaçables (souris uniquement) ---------- */
 @media (hover: hover) and (pointer: fine) {
-  body.drag-on .draggable { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
-  body.drag-on .draggable:active { cursor: grabbing; z-index: 60; }
+  body.drag-on .draggable { touch-action: none; user-select: none; -webkit-user-select: none; }
+  body.drag-on .draggable:active { z-index: 60; }
 }
 
 /* ---------- Responsive ---------- */

@@ -454,7 +454,7 @@
     if (!finePointer || !window.interact) return;
     document.body.classList.add('drag-on');
 
-    interact('.draggable').draggable({
+    interact('.draggable').styleCursor(false).draggable({
       inertia: false,
       ignoreFrom: 'a, button, input, textarea, select, canvas',
       listeners: {
@@ -482,7 +482,7 @@
     /* Cartes projets : glisser sur une autre pour échanger (technique FLIP) */
     let dragEl = null;
     const capture = () => $$('.project-card:not(.hidden)').map((c) => ({ el: c, rect: c.getBoundingClientRect() }));
-    interact('.project-card').draggable({
+    interact('.project-card').styleCursor(false).draggable({
       inertia: false,
       ignoreFrom: 'a',
       listeners: {
